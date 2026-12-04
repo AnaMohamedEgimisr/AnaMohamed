@@ -1,29 +1,52 @@
-<!-- بداية قسم مشغل الأكواد المحمي - أكاديمية الملط - يضاف في آخر الصفحة -->
-<div id="elmalt-html-runner-section" dir="rtl" style="max-width:1000px;width:100%;margin:20px auto;padding:10px;overflow-x:hidden;font-family:'Segoe UI',Tahoma,Arial,sans-serif;">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>مشغل أكواد HTML - أكاديمية الملط</title>
   <style>
-    #elmalt-html-runner-section,#elmalt-html-runner-section *{box-sizing:border-box;max-width:100%}
-    .malt-runner-card{background:#fff;border:2px solid #0b3d91;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.12);width:100%}
-    .malt-runner-head{background:linear-gradient(90deg,#0b3d91,#1565c0);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-    .malt-runner-head h3{margin:0;font-size:19px;line-height:1.4}
-    .malt-runner-head p{margin:4px 0 0;opacity:.92;font-size:13px;line-height:1.4}
-    .malt-btns{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:6px}
-    .malt-btn{border:0;border-radius:999px;padding:10px 14px;font-weight:800;cursor:pointer;font-size:13px;flex:1 1 auto;text-align:center;white-space:nowrap}
-    .malt-btn-edit{background:#ffc107;color:#111}
-    .malt-btn-run{background:#22c55e;color:#fff}
-    .malt-btn-hide{background:#ef4444;color:#fff}
-    .malt-btn-save{background:#0b3d91;color:#fff}
-    .malt-btn:active{transform:scale(.97)}
-    .malt-editor-wrap{display:none;padding:14px;background:#f8fafc;border-top:1px solid #e2e8f0}
-    .malt-editor-wrap.open{display:block}
-    .malt-pass-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-    .malt-pass-row input{flex:1;min-width:170px;padding:11px 12px;border:2px solid #cbd5e1;border-radius:10px;font-size:15px;direction:ltr;text-align:left}
-    .malt-code-area{width:100%;min-height:260px;padding:12px;border:2px solid #0b3d91;border-radius:12px;font-family:Consolas,'Courier New',monospace;font-size:14px;direction:ltr;text-align:left;background:#0f172a;color:#e2e8f0;resize:vertical;white-space:pre;overflow-x:auto}
-    .malt-hint{font-size:12px;color:#475569;margin-top:8px;line-height:1.5}
-    .malt-output-wrap{padding:12px}
-    .malt-output-label{font-weight:800;color:#0b3d91;margin:0 0 8px;font-size:14px}
-    .malt-output{border:2px dashed #cbd5e1;border-radius:12px;min-height:200px;overflow:hidden;background:#fff;width:100%}
-    .malt-output iframe{width:100%;min-height:420px;border:0;display:block;background:#fff}
-    .malt-lock{font-size:13px;color:#64748b;margin-top:8px;line-height:1.5}
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: #f1f5f9;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+<div id="elmalt-html-runner-section" dir="rtl" style="max-width:1000px;width:100%;margin:16px auto;padding:10px;overflow-x:hidden;">
+  <style>
+    #elmalt-html-runner-section, #elmalt-html-runner-section * { box-sizing: border-box; }
+    .malt-runner-card { width: 100%; max-width: 100%; background: #fff; border: 2px solid #0b3d91; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+    .malt-runner-head { background: linear-gradient(90deg,#0b3d91,#1565c0); color: #fff; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .malt-runner-head > div { min-width: 0; flex: 1 1 220px; }
+    .malt-runner-head h3 { margin: 0; font-size: 18px; line-height: 1.4; }
+    .malt-runner-head p { margin: 4px 0 0; opacity: .9; font-size: 13px; line-height: 1.4; }
+    .malt-btns { display: flex; gap: 8px; flex-wrap: wrap; width: 100%; }
+    .malt-btn { flex: 1 1 120px; border: 0; border-radius: 999px; padding: 10px 14px; font-weight: 800; cursor: pointer; font-size: 13px; text-align: center; }
+    .malt-btn-edit { background: #ffc107; color: #111; }
+    .malt-btn-run { background: #22c55e; color: #fff; }
+    .malt-btn-hide { background: #ef4444; color: #fff; }
+    .malt-btn-save { background: #0b3d91; color: #fff; }
+    .malt-btn:active { transform: scale(.97); }
+    .malt-editor-wrap { display: none; padding: 14px; background: #f8fafc; border-top: 1px solid #e2e8f0; width: 100%; overflow-x: hidden; }
+    .malt-editor-wrap.open { display: block; }
+    .malt-pass-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; width: 100%; }
+    .malt-pass-row input { flex: 1 1 180px; width: 100%; min-width: 0; padding: 11px 12px; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 15px; direction: ltr; text-align: left; }
+    .malt-code-area { width: 100%; max-width: 100%; min-height: 240px; padding: 12px; border: 2px solid #0b3d91; border-radius: 12px; font-family: Consolas,'Courier New',monospace; font-size: 14px; direction: ltr; text-align: left; background: #0f172a; color: #e2e8f0; resize: vertical; white-space: pre-wrap; word-break: break-word; }
+    .malt-hint { font-size: 12px; color: #475569; margin-top: 8px; line-height: 1.5; }
+    .malt-output-wrap { padding: 12px; width: 100%; overflow-x: hidden; }
+    .malt-output-label { font-weight: 800; color: #0b3d91; margin: 0 0 8px; }
+    .malt-output { width: 100%; max-width: 100%; border: 2px dashed #cbd5e1; border-radius: 12px; min-height: 220px; overflow: hidden; background: #fff; }
+    .malt-output iframe { width: 100%; max-width: 100%; min-height: 450px; border: 0; display: block; background: #fff; }
+    .malt-lock { font-size: 13px; color: #64748b; margin-top: 8px; line-height: 1.5; }
+    @media (max-width: 600px) {
+      .malt-btn { flex: 1 1 100%; }
+    }
   </style>
 
   <div class="malt-runner-card">
@@ -45,12 +68,12 @@
         <button type="button" class="malt-btn malt-btn-save" onclick="maltUnlockEditor()">🔓 فتح المحرر</button>
         <button type="button" class="malt-btn malt-btn-hide" onclick="maltHideEditor()">إخفاء</button>
       </div>
-      <textarea id="maltCodeInput" class="malt-code-area" spellcheck="false" placeholder="الصق كود HTML هنا...">&lt;div style="text-align:center;padding:30px;font-family:Tahoma"&gt;
-  &lt;h2 style="color:#0b3d91"&gt;أهلاً بك في أكاديمية الملط 🎓&lt;/h2&gt;
+      <textarea id="maltCodeInput" class="malt-code-area" spellcheck="false" placeholder="الصق كود HTML هنا...">&lt;div style="text-align:center;padding:24px 12px;font-family:Tahoma"&gt;
+  &lt;h2 style="color:#0b3d91;margin-top:0"&gt;أهلاً بك في أكاديمية الملط 🎓&lt;/h2&gt;
   &lt;p&gt;هذا مثال - الصق كودك هنا واضغط تشغيل&lt;/p&gt;
   &lt;button onclick="alert('تم التشغيل بنجاح ✅')" style="padding:10px 20px;background:#22c55e;color:#fff;border:0;border-radius:20px;cursor:pointer"&gt;جرّبني&lt;/button&gt;
 &lt;/div&gt;</textarea>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <div class="malt-btns" style="margin-top:10px">
         <button type="button" class="malt-btn malt-btn-run" onclick="maltRunCode()">▶️ تشغيل وحفظ</button>
         <button type="button" class="malt-btn malt-btn-save" onclick="maltSaveCode()">💾 حفظ فقط</button>
         <button type="button" class="malt-btn malt-btn-hide" onclick="maltHideEditor()">🙈 إخفاء المحرر</button>
@@ -103,21 +126,19 @@
         return lsOk;
       }
 
-      function prepareMobileFrameCode(code){
-        var hasViewport = /name=["']?viewport["']?/i.test(code);
-        var mobileFix = "<style>html,body{max-width:100% !important;width:100% !important;overflow-x:hidden !important;box-sizing:border-box}*,*:before,*:after{box-sizing:border-box;max-width:100%}img,table,iframe,video,svg{max-width:100% !important;height:auto}</style>";
-        var vpTag = hasViewport ? "" : '<meta name="viewport" content="width=device-width, initial-scale=1.0">';
-        if(/<head[^>]*>/i.test(code)){
-          return code.replace(/<head([^>]*)>/i, "<head$1>" + vpTag + mobileFix);
+      function normalizeFrameHtml(code){
+        var guardStyle = "<style id=\"malt-frame-guard\">*,*::before,*::after{box-sizing:border-box;max-width:100%}html,body{width:100%;max-width:100%;overflow-x:hidden;margin:0;padding:0}</style>";
+        var viewportMeta = "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">";
+        if(/<\/head>/i.test(code)){
+          return code.replace(/<\/head>/i, viewportMeta + guardStyle + "</head>");
         }
-        return vpTag + mobileFix + code;
+        return viewportMeta + guardStyle + code;
       }
 
       function renderToFrame(code){
         var doc = frame.contentDocument || frame.contentWindow.document;
-        var finalCode = prepareMobileFrameCode(code);
         doc.open();
-        doc.write(finalCode);
+        doc.write(normalizeFrameHtml(code));
         doc.close();
       }
 
@@ -149,7 +170,7 @@
         if(savedOk){
           setMsg("✅ تم حفظ الكود بشكل دائم حتى يتم تعديله مرة أخرى", true);
         } else {
-          setMsg("⚠️ تم الحفظ في ذاكرة النافذة الحالية (قد يتطلب سماح المتصفح للتخزين المحلي)", false);
+          setMsg("⚠️ تم الحفظ في ذاكرة النافذة الحالية", false);
         }
       };
 
@@ -201,4 +222,6 @@
     })();
   </script>
 </div>
-<!-- نهاية قسم مشغل الأكواد المحمي - أكاديمية الملط -->
+
+</body>
+</html>
