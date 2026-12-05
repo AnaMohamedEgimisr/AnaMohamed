@@ -1,227 +1,100 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <title>مشغل أكواد HTML - أكاديمية الملط</title>
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-      background: #f1f5f9;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-    }
-  </style>
+<head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار الجبر والهندسة الفراغية | الصف الثالث الثانوي | أكاديمية الملط</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Tahoma,Arial;background:#0f172a;color:#0f172a}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+header{background:linear-gradient(135deg,#4f46e5,#06b6d4);color:#fff;border-radius:22px;padding:22px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+header h1{margin:0;font-size:26px}header p{margin:8px 0 0;opacity:.95}
+.top{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pill{flex:1;min-width:140px;background:#fff;border-radius:14px;padding:12px;text-align:center;font-weight:800}
+.pill small{display:block;color:#64748b;font-weight:600}
+.progress{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#06b6d4);transition:.4s}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 25px rgba(0,0,0,.12)}
+.badge{display:inline-block;background:#eef2ff;color:#4338ca;padding:5px 12px;border-radius:99px;font-weight:800;font-size:13px}
+.qtitle{font-size:21px;font-weight:900;line-height:1.7;margin:14px 0}
+.ltr{direction:ltr;display:inline-block;unicode-bidi:isolate;font-family:'Cambria Math',Georgia,serif;font-weight:800;background:#f8fafc;border:1px solid #e2e8f0;padding:2px 10px;border-radius:8px}
+.formula{direction:ltr;text-align:center;background:#0f172a;color:#fff;padding:14px;border-radius:14px;font-size:20px;font-weight:800;margin:12px 0;letter-spacing:.5px}
+.opt{border:2px solid #e2e8f0;border-radius:14px;padding:13px;margin:9px 0;cursor:pointer;display:flex;gap:10px;align-items:center;font-size:17px;font-weight:700}
+.opt:hover{border-color:#6366f1;background:#eef2ff}.opt.sel{border-color:#2563eb;background:#dbeafe}.opt.correct{border-color:#16a34a!important;background:#dcfce7!important}.opt.wrong{border-color:#dc2626!important;background:#fee2e2!important}
+.letter{width:32px;height:32px;border-radius:50%;background:#0f172a;color:#fff;display:grid;place-items:center;flex-shrink:0}
+textarea{width:100%;min-height:130px;border:2px solid #e2e8f0;border-radius:14px;padding:12px;font-family:inherit;font-size:16px}
+.btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+button{border:0;border-radius:12px;padding:13px 20px;font-weight:900;cursor:pointer;font-size:16px}
+.next{background:#4f46e5;color:#fff;flex:1}.prev{background:#e2e8f0}.check{background:#059669;color:#fff;flex:1}.show{background:#f59e0b;color:#fff}
+.explain{display:none;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:14px;margin-top:14px;line-height:1.9}
+.explain b{color:#166534}.step{background:#fff;border-right:4px solid #22c55e;padding:8px 12px;margin:8px 0;border-radius:8px}
+.fig{background:#f8fafc;border:1px dashed #94a3b8;border-radius:14px;padding:10px;text-align:center;margin:12px 0}
+.fig svg{max-width:100%;height:auto}.cap{font-size:13px;color:#64748b;margin-top:6px}
+.result{text-align:center}.score{font-size:64px;font-weight:900;color:#4f46e5}.hidden{display:none}
+@media(max-width:600px){header h1{font-size:21px}.qtitle{font-size:18px}}
+</style>
 </head>
 <body>
-
-<div id="elmalt-html-runner-section" dir="rtl" style="max-width:1000px;width:100%;margin:16px auto;padding:10px;overflow-x:hidden;">
-  <style>
-    #elmalt-html-runner-section, #elmalt-html-runner-section * { box-sizing: border-box; }
-    .malt-runner-card { width: 100%; max-width: 100%; background: #fff; border: 2px solid #0b3d91; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
-    .malt-runner-head { background: linear-gradient(90deg,#0b3d91,#1565c0); color: #fff; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .malt-runner-head > div { min-width: 0; flex: 1 1 220px; }
-    .malt-runner-head h3 { margin: 0; font-size: 18px; line-height: 1.4; }
-    .malt-runner-head p { margin: 4px 0 0; opacity: .9; font-size: 13px; line-height: 1.4; }
-    .malt-btns { display: flex; gap: 8px; flex-wrap: wrap; width: 100%; }
-    .malt-btn { flex: 1 1 120px; border: 0; border-radius: 999px; padding: 10px 14px; font-weight: 800; cursor: pointer; font-size: 13px; text-align: center; }
-    .malt-btn-edit { background: #ffc107; color: #111; }
-    .malt-btn-run { background: #22c55e; color: #fff; }
-    .malt-btn-hide { background: #ef4444; color: #fff; }
-    .malt-btn-save { background: #0b3d91; color: #fff; }
-    .malt-btn:active { transform: scale(.97); }
-    .malt-editor-wrap { display: none; padding: 14px; background: #f8fafc; border-top: 1px solid #e2e8f0; width: 100%; overflow-x: hidden; }
-    .malt-editor-wrap.open { display: block; }
-    .malt-pass-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; width: 100%; }
-    .malt-pass-row input { flex: 1 1 180px; width: 100%; min-width: 0; padding: 11px 12px; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 15px; direction: ltr; text-align: left; }
-    .malt-code-area { width: 100%; max-width: 100%; min-height: 240px; padding: 12px; border: 2px solid #0b3d91; border-radius: 12px; font-family: Consolas,'Courier New',monospace; font-size: 14px; direction: ltr; text-align: left; background: #0f172a; color: #e2e8f0; resize: vertical; white-space: pre-wrap; word-break: break-word; }
-    .malt-hint { font-size: 12px; color: #475569; margin-top: 8px; line-height: 1.5; }
-    .malt-output-wrap { padding: 12px; width: 100%; overflow-x: hidden; }
-    .malt-output-label { font-weight: 800; color: #0b3d91; margin: 0 0 8px; }
-    .malt-output { width: 100%; max-width: 100%; border: 2px dashed #cbd5e1; border-radius: 12px; min-height: 220px; overflow: hidden; background: #fff; }
-    .malt-output iframe { width: 100%; max-width: 100%; min-height: 450px; border: 0; display: block; background: #fff; }
-    .malt-lock { font-size: 13px; color: #64748b; margin-top: 8px; line-height: 1.5; }
-    @media (max-width: 600px) {
-      .malt-btn { flex: 1 1 100%; }
-    }
-  </style>
-
-  <div class="malt-runner-card">
-    <div class="malt-runner-head">
-      <div>
-        <h3>▶️ مشغل أكواد HTML - أكاديمية الملط</h3>
-        <p>التشغيل ظاهر ومحفوظ بشكل دائم للجميع • التعديل محمي برقم سري</p>
-      </div>
-      <div class="malt-btns">
-        <button type="button" class="malt-btn malt-btn-edit" onclick="maltOpenEditor()">✏️ تعديل محرر الأكواد</button>
-        <button type="button" class="malt-btn malt-btn-run" onclick="maltRunCode()">▶️ تشغيل الكود</button>
-        <button type="button" class="malt-btn malt-btn-hide" onclick="maltHideEditor()">🙈 إخفاء محرر الأكواد</button>
-      </div>
-    </div>
-
-    <div id="maltEditorWrap" class="malt-editor-wrap">
-      <div class="malt-pass-row">
-        <input type="password" id="maltPassword" placeholder="ادخل الرقم السري للتعديل" autocomplete="off">
-        <button type="button" class="malt-btn malt-btn-save" onclick="maltUnlockEditor()">🔓 فتح المحرر</button>
-        <button type="button" class="malt-btn malt-btn-hide" onclick="maltHideEditor()">إخفاء</button>
-      </div>
-      <textarea id="maltCodeInput" class="malt-code-area" spellcheck="false" placeholder="الصق كود HTML هنا...">&lt;div style="text-align:center;padding:24px 12px;font-family:Tahoma"&gt;
-  &lt;h2 style="color:#0b3d91;margin-top:0"&gt;أهلاً بك في أكاديمية الملط 🎓&lt;/h2&gt;
-  &lt;p&gt;هذا مثال - الصق كودك هنا واضغط تشغيل&lt;/p&gt;
-  &lt;button onclick="alert('تم التشغيل بنجاح ✅')" style="padding:10px 20px;background:#22c55e;color:#fff;border:0;border-radius:20px;cursor:pointer"&gt;جرّبني&lt;/button&gt;
-&lt;/div&gt;</textarea>
-      <div class="malt-btns" style="margin-top:10px">
-        <button type="button" class="malt-btn malt-btn-run" onclick="maltRunCode()">▶️ تشغيل وحفظ</button>
-        <button type="button" class="malt-btn malt-btn-save" onclick="maltSaveCode()">💾 حفظ فقط</button>
-        <button type="button" class="malt-btn malt-btn-hide" onclick="maltHideEditor()">🙈 إخفاء المحرر</button>
-      </div>
-      <div class="malt-hint">⚠️ المحرر لا يظهر إلا بعد إدخال الرقم السري الصحيح. الكود المحفوظ يبقى شغالاً دائماً حتى تقوم بتعديله وحفظه مرة أخرى.</div>
-      <div id="maltMsg" class="malt-lock"></div>
-    </div>
-
-    <div class="malt-output-wrap">
-      <p class="malt-output-label">🖥️ نتيجة التشغيل - تظهر للجميع دائماً:</p>
-      <div class="malt-output"><iframe id="maltOutputFrame" sandbox="allow-scripts allow-modals allow-forms allow-same-origin" title="نتيجة تشغيل الكود"></iframe></div>
-      <div class="malt-lock">🔒 لا يمكن لأحد رؤية أو تعديل الكود إلا بالرقم السري.</div>
-    </div>
-  </div>
-
-  <script>
-    (function(){
-      var DEFAULT_PASS = "Moh@#$123";
-      var KEY = "elmalt_html_runner_code_v2";
-      var editorWrap = document.getElementById("maltEditorWrap");
-      var codeInput = document.getElementById("maltCodeInput");
-      var passInput = document.getElementById("maltPassword");
-      var frame = document.getElementById("maltOutputFrame");
-      var msg = document.getElementById("maltMsg");
-      var unlocked = false;
-      var defaultTemplate = codeInput.value;
-
-      function readStoredCode(){
-        try{
-          var saved = localStorage.getItem(KEY);
-          if(saved !== null && saved !== "") return saved;
-        }catch(e){}
-        try{
-          if(window.name && window.name.indexOf(KEY + ":") === 0){
-            return decodeURIComponent(window.name.slice((KEY + ":").length));
-          }
-        }catch(e){}
-        return null;
-      }
-
-      function writeStoredCode(code){
-        var lsOk = false;
-        try{
-          localStorage.setItem(KEY, code);
-          lsOk = true;
-        }catch(e){}
-        try{
-          window.name = KEY + ":" + encodeURIComponent(code);
-        }catch(e){}
-        return lsOk;
-      }
-
-      function normalizeFrameHtml(code){
-        var guardStyle = "<style id=\"malt-frame-guard\">*,*::before,*::after{box-sizing:border-box;max-width:100%}html,body{width:100%;max-width:100%;overflow-x:hidden;margin:0;padding:0}</style>";
-        var viewportMeta = "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">";
-        if(/<\/head>/i.test(code)){
-          return code.replace(/<\/head>/i, viewportMeta + guardStyle + "</head>");
-        }
-        return viewportMeta + guardStyle + code;
-      }
-
-      function renderToFrame(code){
-        var doc = frame.contentDocument || frame.contentWindow.document;
-        doc.open();
-        doc.write(normalizeFrameHtml(code));
-        doc.close();
-      }
-
-      function setMsg(t, ok){
-        msg.textContent = t;
-        msg.style.color = ok ? "#16a34a" : "#dc2626";
-      }
-
-      window.maltRunCode = function(){
-        var stored = readStoredCode();
-        if(!unlocked){
-          var codeToRun = stored !== null ? stored : defaultTemplate;
-          renderToFrame(codeToRun);
-          setMsg("▶️ تم عرض الكود المحفوظ حالياً", true);
-          return;
-        }
-        var code = codeInput.value;
-        var savedOk = writeStoredCode(code);
-        renderToFrame(code);
-        setMsg(savedOk ? "✅ تم التشغيل والحفظ الدائم - سيبقى شغالاً حتى تعديله" : "✅ تم التشغيل وحفظ نسخة مؤقتة في هذه النافذة", true);
-      };
-
-      window.maltSaveCode = function(){
-        if(!unlocked){
-          setMsg("🔐 افتح المحرر بالرقم السري أولاً لحفظ التعديلات", false);
-          return;
-        }
-        var savedOk = writeStoredCode(codeInput.value);
-        if(savedOk){
-          setMsg("✅ تم حفظ الكود بشكل دائم حتى يتم تعديله مرة أخرى", true);
-        } else {
-          setMsg("⚠️ تم الحفظ في ذاكرة النافذة الحالية", false);
-        }
-      };
-
-      window.maltOpenEditor = function(){
-        editorWrap.classList.add("open");
-        editorWrap.scrollIntoView({behavior:"smooth", block:"start"});
-        if(!unlocked){
-          passInput.focus();
-          setMsg("🔐 ادخل الرقم السري لفتح التعديل", false);
-        }
-      };
-
-      window.maltUnlockEditor = function(){
-        if(passInput.value === DEFAULT_PASS){
-          unlocked = true;
-          var stored = readStoredCode();
-          if(stored !== null) codeInput.value = stored;
-          codeInput.disabled = false;
-          codeInput.style.opacity = "1";
-          passInput.value = "";
-          setMsg("✅ تم فتح المحرر - يمكنك الآن التعديل واللصق ثم الحفظ", true);
-          codeInput.focus();
-        } else {
-          unlocked = false;
-          setMsg("❌ الرقم السري غير صحيح", false);
-        }
-      };
-
-      window.maltHideEditor = function(){
-        editorWrap.classList.remove("open");
-        unlocked = false;
-        codeInput.disabled = true;
-        codeInput.style.opacity = ".7";
-        passInput.value = "";
-        setMsg("");
-        var stored = readStoredCode();
-        var activeCode = stored !== null ? stored : defaultTemplate;
-        codeInput.value = activeCode;
-        renderToFrame(activeCode);
-      };
-
-      var initialCode = readStoredCode();
-      var startCode = initialCode !== null ? initialCode : defaultTemplate;
-      codeInput.value = startCode;
-      codeInput.disabled = true;
-      codeInput.style.opacity = ".7";
-      passInput.addEventListener("keydown", function(e){ if(e.key==="Enter") maltUnlockEditor(); });
-      renderToFrame(startCode);
-    })();
-  </script>
+<div class="wrap">
+<header><h1>🏆 أكاديمية الملط</h1><p>اختبار شامل - الجبر والهندسة الفراغية - الصف الثالث الثانوي</p><p style="font-size:13px">نظام Next | سؤال واحد في كل مرة | اختياري + مقالي + رسوم هندسية</p></header>
+<div class="top"><div class="pill"><small>السؤال</small><span id="qNum">1 / 12</span></div><div class="pill"><small>النوع</small><span id="qType">اختيار من متعدد</span></div><div class="pill"><small>الدرجة</small><span id="score">0</span></div></div>
+<div class="progress"><div class="bar" id="bar"></div></div><br>
+<div class="card" id="card"></div>
+<div class="card hidden" id="final"></div>
 </div>
-
-</body>
-</html>
+<script>
+const Q=[
+{type:"اختيار من متعدد",sec:"الجبر - الأعداد المركبة",q:"إذا كان <span class='ltr'>z = 3 + 4i</span> فإن مقياس العدد <span class='ltr'>|z|</span> يساوي:",fig:"",opts:["<span class='ltr'>5</span>","<span class='ltr'>7</span>","<span class='ltr'>25</span>","<span class='ltr'>1</span>"],ans:0,ex:"<div class='step'><b>الخطوة 1:</b> <span class='ltr'>|z| = √(a² + b²)</span></div><div class='step'><b>الخطوة 2:</b> <span class='ltr'>|z| = √(9+16)=√25=5</span></div>"},
+{type:"اختيار من متعدد",sec:"الجبر - الأعداد المركبة",q:"المرافق للعدد <span class='ltr'>z = 2 - 5i</span> هو:",fig:"",opts:["<span class='ltr'>2 + 5i</span>","<span class='ltr'>-2 - 5i</span>","<span class='ltr'>-2 + 5i</span>","<span class='ltr'>5 - 2i</span>"],ans:0,ex:"<div class='step'>نغير إشارة الجزء التخيلي فقط: <span class='ltr'>2 - 5i → 2 + 5i</span></div>"},
+{type:"اختيار من متعدد",sec:"الجبر - المحددات والمصفوفات",q:"إذا كانت <span class='ltr'>A = [[2,1],[3,4]]</span> فإن <span class='ltr'>det(A)</span> يساوي:",fig:"",opts:["<span class='ltr'>5</span>","<span class='ltr'>11</span>","<span class='ltr'>8</span>","<span class='ltr'>-5</span>"],ans:0,ex:"<div class='step'><span class='ltr'>det = 2×4 - 1×3 = 8-3 = 5</span></div>"},
+{type:"اختيار من متعدد",sec:"الجبر - نظرية ذات الحدين",q:"الحد الأوسط في مفكوك <span class='ltr'>(x + y)⁴</span> هو:",fig:"",opts:["<span class='ltr'>6x²y²</span>","<span class='ltr'>4x³y</span>","<span class='ltr'>x⁴</span>","<span class='ltr'>12x²y²</span>"],ans:0,ex:"<div class='step'>عدد الحدود = 5 والحد الأوسط هو الثالث: <span class='ltr'>C(4,2) x² y² = 6x²y²</span></div>"},
+{type:"اختيار من متعدد",sec:"الهندسة الفراغية - المتجهات",q:"إذا كان <span class='ltr'>a = (2,3,1)</span> و <span class='ltr'>b = (1,-1,2)</span> فإن <span class='ltr'>a • b</span> يساوي:",fig:"",opts:["<span class='ltr'>1</span>","<span class='ltr'>7</span>","<span class='ltr'>3</span>","<span class='ltr'>0</span>"],ans:0,ex:"<div class='step'><span class='ltr'>a•b = 2×1 + 3×(-1) + 1×2 = 2-3+2 = 1</span></div>"},
+{type:"اختيار من متعدد",sec:"الهندسة الفراغية - المستقيمات",q:"اتجاه المستقيم المار بالنقطتين <span class='ltr'>(1,2,3)</span> و <span class='ltr'>(4,2,7)</span> هو:",fig:"",opts:["<span class='ltr'>(3,0,4)</span>","<span class='ltr'>(1,2,3)</span>","<span class='ltr'>(5,4,10)</span>","<span class='ltr'>(3,2,4)</span>"],ans:0,ex:"<div class='step'>نطرح الإحداثيات: <span class='ltr'>(4-1, 2-2, 7-3) = (3,0,4)</span></div>"},
+{type:"مقالي - رسم هندسي",sec:"الهندسة الفراغية - المستوى",q:"أوجد معادلة المستوى المار بالنقطة <span class='ltr'>(1,2,3)</span> وعمودي على المتجه <span class='ltr'>n = (2,-1,4)</span>. ارسم المستوى والمتجه العمودي عليه.",fig:`<svg viewBox="0 0 520 220"><polygon points="40,170 260,60 490,170 260,200" fill="#dbeafe" stroke="#4f46e5" stroke-width="3"/><line x1="260" y1="140" x2="260" y2="30" stroke="#dc2626" stroke-width="3" marker-end="url(#a)"/><defs><marker id="a" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs><text x="270" y="35" fill="#dc2626" font-weight="bold">n = (2,-1,4)</text><text x="260" y="190" text-anchor="middle" font-weight="bold">المستوى Π</text><circle cx="260" cy="140" r="6" fill="#dc2626"/><text x="180" y="135" font-weight="bold">P(1,2,3)</text></svg><div class="cap">المستوى والمتجه العمودي عليه</div>`,ex:"<div class='step'><b>القانون:</b> <span class='ltr'>a(x-x0)+b(y-y0)+c(z-z0)=0</span></div><div class='step'><b>التعويض:</b> <span class='ltr'>2(x-1)-1(y-2)+4(z-3)=0</span></div><div class='step'><b>التبسيط:</b> <span class='ltr'>2x - y + 4z - 12 = 0</span></div>"},
+{type:"مقالي - رسم هندسي",sec:"الهندسة الفراغية - الكرة",q:"أوجد مركز ونصف قطر الكرة: <span class='ltr'>x² + y² + z² - 4x + 6y - 8z + 9 = 0</span> وارسمها.",fig:`<svg viewBox="0 0 520 220"><circle cx="260" cy="110" r="80" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/><ellipse cx="260" cy="110" rx="80" ry="28" fill="none" stroke="#16a34a" stroke-dasharray="5,5"/><line x1="260" y1="110" x2="325" y2="55" stroke="#dc2626" stroke-width="3"/><text x="300" y="75" fill="#dc2626" font-weight="bold">r = 4</text><text x="260" y="115" text-anchor="middle" font-weight="bold">C(2,-3,4)</text></svg><div class="cap">الكرة ومركزها ونصف قطرها</div>`,ex:"<div class='step'><b>إكمال المربع:</b> <span class='ltr'>(x-2)² + (y+3)² + (z-4)² = 16</span></div><div class='step'><b>المركز:</b> <span class='ltr'>(2,-3,4)</span> و <b>نصف القطر:</b> <span class='ltr'>r = 4</span></div>"},
+{type:"اختيار من متعدد",sec:"الهندسة الفراغية - الزاوية",q:"إذا كان <span class='ltr'>cos θ = 0</span> بين متجهين، فإن الزاوية <span class='ltr'>θ</span> تساوي:",fig:"",opts:["<span class='ltr'>90°</span>","<span class='ltr'>0°</span>","<span class='ltr'>180°</span>","<span class='ltr'>45°</span>"],ans:0,ex:"<div class='step'><span class='ltr'>cos θ = 0 → θ = 90°</span> أي المتجهان متعامدان.</div>"},
+{type:"مقالي - رسم هندسي",sec:"الهندسة الفراغية - هرم",q:"هرم رباعي قائم قاعدته مربع طول ضلعه <span class='ltr'>6</span> وارتفاعه <span class='ltr'>4</span>. أوجد حجمه. ارسم الهرم.",fig:`<svg viewBox="0 0 520 220"><polygon points="90,180 430,180 260,30" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/><line x1="260" y1="30" x2="260" y2="180" stroke="#dc2626" stroke-width="3" stroke-dasharray="6,4"/><line x1="260" y1="30" x2="90" y2="180" stroke="#f59e0b" stroke-width="2"/><text x="270" y="110" fill="#dc2626" font-weight="bold">h = 4</text><text x="200" y="200" font-weight="bold">القاعدة 6 × 6</text></svg><div class="cap">الهرم الرباعي القائم</div>`,ex:"<div class='step'><b>مساحة القاعدة:</b> <span class='ltr'>36</span></div><div class='step'><b>الحجم:</b> <span class='ltr'>V = (1/3) × 36 × 4 = 48</span></div>"},
+{type:"اختيار من متعدد",sec:"الجبر - التباديل والتوافيق",q:"عدد طرق اختيار 3 طلاب من 7 طلاب هو:",fig:"",opts:["<span class='ltr'>35</span>","<span class='ltr'>21</span>","<span class='ltr'>210</span>","<span class='ltr'>7</span>"],ans:0,ex:"<div class='step'><span class='ltr'>C(7,3) = 35</span></div>"},
+{type:"مقالي",sec:"الجبر - الأعداد المركبة",q:"حل في مجموعة الأعداد المركبة المعادلة: <span class='ltr'>x² + 4 = 0</span> ووضح الحل على المستوى المركب.",fig:`<svg viewBox="0 0 520 180"><line x1="20" y1="90" x2="500" y2="90" stroke="#333" stroke-width="2"/><line x1="260" y1="10" x2="260" y2="170" stroke="#333" stroke-width="2"/><circle cx="260" cy="30" r="7" fill="#dc2626"/><circle cx="260" cy="150" r="7" fill="#2563eb"/><text x="275" y="35" font-weight="bold">2i</text><text x="275" y="155" font-weight="bold">-2i</text></svg><div class="cap">تمثيل الحلين على المستوى المركب</div>`,ex:"<div class='step'><span class='ltr'>x² = -4 → x = ± 2i</span></div><div class='step'>الحلان: <span class='ltr'>2i</span> و <span class='ltr'>-2i</span></div>"},
+];
+let idx=0, score=0, answers=new Array(Q.length).fill(null);
+function render(){
+ let qq=Q[idx]; document.getElementById('qNum').textContent=(idx+1)+' / '+Q.length; document.getElementById('qType').textContent=qq.type; document.getElementById('score').textContent=score; document.getElementById('bar').style.width=((idx)/Q.length*100)+'%';
+ let h=`<span class="badge">${qq.sec} • ${qq.type}</span><div class="qtitle">${qq.q}</div>`;
+ if(qq.fig) h+=`<div class="fig">${qq.fig}</div>`;
+ if(qq.type.includes('اختيار')){ h+=qq.opts.map((o,i)=>`<div class="opt" onclick="pick(${i},this)"><span class="letter">${['A','B','C','D'][i]}</span><span>${o}</span></div>`).join(''); h+=`<div class="btns"><button class="prev" onclick="prev()">⬅ السابق</button><button class="check" onclick="check()">✔ تحقق من الإجابة</button><button class="next" onclick="next()">التالي ➡</button></div>`; }
+ else { h+=`<label style="font-weight:800">✍️ اكتب حلك هنا:</label><textarea id="essay" placeholder="اكتب خطوات الحل...">${answers[idx]||''}</textarea><div class="btns"><button class="prev" onclick="prev()">⬅ السابق</button><button class="show" onclick="showSol()">💡 إظهار الحل النموذجي</button><button class="next" onclick="saveEssay()">التالي ➡</button></div>`; }
+ h+=`<div class="explain" id="ex"><b>✅ الحل خطوة بخطوة:</b>${qq.ex||''}</div>`;
+ document.getElementById('card').innerHTML=h;
+ if(answers[idx]!==null && qq.type.includes('اختيار')){ let els=document.querySelectorAll('.opt'); els[answers[idx]].classList.add('sel'); }
+}
+function pick(i,el){ document.querySelectorAll('.opt').forEach(e=>e.classList.remove('sel')); el.classList.add('sel'); answers[idx]=i; }
+function check(){ if(answers[idx]===null){alert('اختر إجابة أولاً');return;} let els=document.querySelectorAll('.opt'); els[Q[idx].ans].classList.add('correct'); if(answers[idx]!==Q[idx].ans) els[answers[idx]].classList.add('wrong'); else { if(!els[0].dataset.scored){score+=5; els[0].dataset.scored=1; document.getElementById('score').textContent=score;} } document.getElementById('ex').style.display='block'; }
+function showSol(){ document.getElementById('ex').style.display='block'; }
+function saveEssay(){ let v=document.getElementById('essay').value; answers[idx]=v; next(); }
+function next(){ if(idx<Q.length-1){idx++;render();} else finish(); }
+function prev(){ if(idx>0){idx--;render();} }
+function finish(){ document.getElementById('bar').style.width='100%'; document.getElementById('card').classList.add('hidden'); let f=document.getElementById('final'); f.classList.remove('hidden'); let mc=Q.filter((q,i)=>q.type.includes('اختيار')&&answers[i]===q.ans).length; f.innerHTML=`<div class="result"><div style="font-size:50px">🎉</div><h2>انتهى الاختبار يا بطل!</h2><div class="score">${mc} / ${Q.filter(q=>q.type.includes('اختيار')).length}</div><p>إجابات صحيحة في الاختياري من أصل ${Q.filter(q=>q.type.includes('اختيار')).length}</p><p>راجع الحلول النموذجية للأسئلة المقالية، وذاكر الرسوم الهندسية جيداً.</p><button class="next" onclick="location.reload()">🔄 إعادة الاختبار</button></div>`; }
+render();
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
