@@ -2380,3 +2380,1531 @@ Error generating stack: `+u.message+`
   <script type="application/json" data-clippy-inline-media-manifest="1">{"version":1,"slots":[]}</script>
 </body>
 </html>
+```html
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Grade 12 Calculus &amp; Integration Exam — Thanaweya Amma (Languages)</title>
+  <style>
+    /* Base page reset for standalone viewing; #calc-exam-root below is completely self-scoped
+       so copying <section id="calc-exam-root">...</section> into any index.html works seamlessly. */
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #0b1120;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body>
+
+<!-- =========================================================================
+     DROP-IN SECTION: Copy from <section id="calc-exam-root"> to </section>
+     and paste before </body> at the end of any index.html file.
+     ========================================================================= -->
+<section id="calc-exam-root" dir="ltr" lang="en">
+  <style>
+    /* Scoped Reset & Design Tokens */
+    #calc-exam-root,
+    #calc-exam-root *,
+    #calc-exam-root *::before,
+    #calc-exam-root *::after {
+      box-sizing: border-box;
+    }
+
+    #calc-exam-root {
+      --ce-bg-navy: #0b1120;
+      --ce-bg-card: #111827;
+      --ce-bg-elevated: #1e293b;
+      --ce-border-slate: #334155;
+      --ce-gold: #facc15;
+      --ce-gold-deep: #d4af37;
+      --ce-gold-soft: rgba(250, 204, 21, 0.14);
+      --ce-text-light: #f8fafc;
+      --ce-text-muted: #94a3b8;
+      --ce-board-bg: #ffffff;
+      --ce-board-text: #0f172a;
+      --ce-board-border: #cbd5e1;
+      --ce-success: #10b981;
+      --ce-success-bg: rgba(16, 185, 129, 0.14);
+      --ce-danger: #ef4444;
+      --ce-danger-bg: rgba(239, 68, 68, 0.14);
+      --ce-warn: #f59e0b;
+      --ce-warn-bg: rgba(245, 158, 11, 0.16);
+
+      background-color: var(--ce-bg-navy);
+      color: var(--ce-text-light);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      padding: 16px 12px 48px;
+      width: 100%;
+      min-height: 100vh;
+      direction: ltr;
+      text-align: left;
+    }
+
+    #calc-exam-root .ce-container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Sticky Top Header Bar */
+    #calc-exam-root .ce-topbar {
+      position: sticky;
+      top: 8px;
+      z-index: 40;
+      background: rgba(17, 24, 39, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--ce-border-slate);
+      border-top: 3px solid var(--ce-gold-deep);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    #calc-exam-root .ce-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    #calc-exam-root .ce-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0b1120;
+      background: linear-gradient(135deg, var(--ce-gold), var(--ce-gold-deep));
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    #calc-exam-root .ce-main-title {
+      margin: 4px 0 0;
+      font-size: clamp(1.05rem, 2.5vw, 1.38rem);
+      font-weight: 800;
+      color: var(--ce-gold);
+      letter-spacing: 0.01em;
+    }
+
+    #calc-exam-root .ce-subtitle {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--ce-text-muted);
+    }
+
+    #calc-exam-root .ce-hud-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #calc-exam-root .ce-pill {
+      background: var(--ce-bg-elevated);
+      border: 1px solid var(--ce-border-slate);
+      border-radius: 10px;
+      padding: 6px 12px;
+      display: flex;
+      flex-direction: column;
+      min-width: 96px;
+    }
+
+    #calc-exam-root .ce-pill-label {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ce-text-muted);
+      font-weight: 700;
+    }
+
+    #calc-exam-root .ce-pill-val {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--ce-gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Progress Bar */
+    #calc-exam-root .ce-progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    #calc-exam-root .ce-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--ce-gold-deep), var(--ce-gold));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Scorecard Summary (Shown after Verification) */
+    #calc-exam-root .ce-scorecard {
+      display: none;
+      background: var(--ce-bg-card);
+      border: 2px solid var(--ce-gold-deep);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+    }
+
+    #calc-exam-root .ce-scorecard.ce-visible {
+      display: block;
+      animation: ceFadeSlide 0.35s ease;
+    }
+
+    @keyframes ceFadeSlide {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #calc-exam-root .ce-score-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--ce-border-slate);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    #calc-exam-root .ce-score-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ce-gold);
+    }
+
+    #calc-exam-root .ce-score-remark {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    #calc-exam-root .ce-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    #calc-exam-root .ce-metric-box {
+      background: var(--ce-bg-elevated);
+      border: 1px solid var(--ce-border-slate);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    #calc-exam-root .ce-metric-num {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ce-gold);
+    }
+
+    #calc-exam-root .ce-metric-box.ce-m-ok .ce-metric-num { color: #34d399; }
+    #calc-exam-root .ce-metric-box.ce-m-bad .ce-metric-num { color: #f87171; }
+    #calc-exam-root .ce-metric-box.ce-m-blank .ce-metric-num { color: #fbbf24; }
+
+    #calc-exam-root .ce-metric-lbl {
+      font-size: 0.76rem;
+      color: var(--ce-text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    #calc-exam-root .ce-nav-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    #calc-exam-root .ce-chip {
+      border: 1px solid var(--ce-border-slate);
+      background: var(--ce-bg-elevated);
+      color: var(--ce-text-light);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    #calc-exam-root .ce-chip:hover {
+      transform: translateY(-1px);
+      border-color: var(--ce-gold);
+    }
+
+    #calc-exam-root .ce-chip.ce-chip-correct {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: #10b981;
+      color: #6ee7b7;
+    }
+
+    #calc-exam-root .ce-chip.ce-chip-wrong {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
+
+    #calc-exam-root .ce-chip.ce-chip-blank {
+      background: rgba(245, 158, 11, 0.24);
+      border-color: #f59e0b;
+      color: #fcd34d;
+    }
+
+    /* Question Cards */
+    #calc-exam-root .ce-q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    #calc-exam-root .ce-q-card {
+      background: var(--ce-bg-card);
+      border: 1px solid var(--ce-border-slate);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #calc-exam-root .ce-q-card.ce-state-correct {
+      border: 2px solid #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+    }
+
+    #calc-exam-root .ce-q-card.ce-state-wrong {
+      border: 2px solid #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+    }
+
+    #calc-exam-root .ce-q-card.ce-state-blank {
+      border: 2px solid #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
+    }
+
+    #calc-exam-root .ce-q-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    #calc-exam-root .ce-q-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--ce-gold);
+    }
+
+    #calc-exam-root .ce-q-topic {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: var(--ce-bg-elevated);
+      border: 1px solid var(--ce-border-slate);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    #calc-exam-root .ce-q-status-pill {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    #calc-exam-root .ce-q-status-pill.ce-show {
+      display: inline-block;
+    }
+
+    #calc-exam-root .ce-q-status-pill.ce-st-ok {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid #10b981;
+    }
+
+    #calc-exam-root .ce-q-status-pill.ce-st-bad {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid #ef4444;
+    }
+
+    #calc-exam-root .ce-q-status-pill.ce-st-blank {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fcd34d;
+      border: 1px solid #f59e0b;
+    }
+
+    #calc-exam-root .ce-q-prompt {
+      font-size: 1.05rem;
+      color: #f1f5f9;
+      margin: 0 0 16px;
+      line-height: 1.85;
+    }
+
+    /* High-Contrast White Smartboard Panel for Graphs & Diagrams */
+    #calc-exam-root .ce-smartboard {
+      background: var(--ce-board-bg);
+      color: var(--ce-board-text);
+      border: 2px solid var(--ce-board-border);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 0 auto 18px;
+      max-width: 420px;
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.08);
+      text-align: center;
+    }
+
+    #calc-exam-root .ce-smartboard svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    #calc-exam-root .ce-board-caption {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    /* Multiple-Choice Options Grid */
+    #calc-exam-root .ce-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    #calc-exam-root .ce-opt-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--ce-bg-elevated);
+      border: 1.5px solid var(--ce-border-slate);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #f8fafc;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.12s ease;
+    }
+
+    #calc-exam-root .ce-opt-btn:hover:not(:disabled) {
+      border-color: var(--ce-gold);
+      background: #263349;
+    }
+
+    #calc-exam-root .ce-opt-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    #calc-exam-root .ce-opt-btn.ce-selected {
+      border-color: var(--ce-gold);
+      background: rgba(250, 204, 21, 0.16);
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.25);
+    }
+
+    #calc-exam-root .ce-opt-btn.ce-opt-correct {
+      border-color: #10b981 !important;
+      background: rgba(16, 185, 129, 0.22) !important;
+      color: #ecfdf5 !important;
+    }
+
+    #calc-exam-root .ce-opt-btn.ce-opt-wrong {
+      border-color: #ef4444 !important;
+      background: rgba(239, 68, 68, 0.22) !important;
+      color: #fef2f2 !important;
+    }
+
+    #calc-exam-root .ce-opt-letter {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #0f172a;
+      border: 1px solid #475569;
+      color: var(--ce-gold);
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #calc-exam-root .ce-opt-btn.ce-selected .ce-opt-letter {
+      background: var(--ce-gold);
+      color: #0b1120;
+      border-color: var(--ce-gold);
+    }
+
+    #calc-exam-root .ce-opt-btn.ce-opt-correct .ce-opt-letter {
+      background: #10b981;
+      color: #052e16;
+      border-color: #10b981;
+    }
+
+    #calc-exam-root .ce-opt-btn.ce-opt-wrong .ce-opt-letter {
+      background: #ef4444;
+      color: #ffffff;
+      border-color: #ef4444;
+    }
+
+    #calc-exam-root .ce-opt-content {
+      flex: 1;
+      line-height: 1.65;
+    }
+
+    /* Crisp White Smartboard Step-by-Step Solution Box */
+    #calc-exam-root .ce-solution-board {
+      display: none;
+      margin-top: 16px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid #cbd5e1;
+      border-left: 5px solid var(--ce-gold-deep);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      direction: ltr;
+      text-align: left;
+    }
+
+    #calc-exam-root .ce-solution-board.ce-visible {
+      display: block;
+      animation: ceFadeSlide 0.3s ease;
+    }
+
+    #calc-exam-root .ce-sol-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #0f172a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    #calc-exam-root .ce-sol-body {
+      font-size: 0.96rem;
+      color: #0f172a;
+      line-height: 1.95;
+    }
+
+    #calc-exam-root .ce-sol-step {
+      margin-bottom: 8px;
+    }
+
+    #calc-exam-root .ce-sol-step:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Action Bar */
+    #calc-exam-root .ce-actions-bar {
+      margin-top: 26px;
+      background: var(--ce-bg-card);
+      border: 1px solid var(--ce-border-slate);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    #calc-exam-root .ce-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 22px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    #calc-exam-root .ce-btn:active {
+      transform: scale(0.98);
+    }
+
+    #calc-exam-root .ce-btn-gold {
+      background: linear-gradient(135deg, var(--ce-gold), var(--ce-gold-deep));
+      color: #0b1120;
+      box-shadow: 0 6px 20px rgba(250, 204, 21, 0.28);
+      flex: 1 1 260px;
+    }
+
+    #calc-exam-root .ce-btn-gold:hover {
+      box-shadow: 0 8px 26px rgba(250, 204, 21, 0.42);
+    }
+
+    #calc-exam-root .ce-btn-slate {
+      background: var(--ce-bg-elevated);
+      color: #f8fafc;
+      border: 1px solid var(--ce-border-slate);
+    }
+
+    #calc-exam-root .ce-btn-slate:hover {
+      border-color: var(--ce-gold);
+    }
+
+    /* =====================================================================
+       CUSTOM PURE-CSS MATHEMATICAL TYPESETTING ENGINE
+       - Authentic Square Root with Full Horizontal Vinculum Overbar (no parens)
+       - Stacked Horizontal Fractions
+       - Definite Integrals & Limits with Subscripts/Superscripts
+       ===================================================================== */
+    #calc-exam-root .ce-math {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 3px;
+      font-family: "Times New Roman", Cambria, Georgia, serif;
+      font-size: 1.12em;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    /* Square Root with Full Horizontal Overbar (Vinculum) */
+    #calc-exam-root .ce-sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+
+    #calc-exam-root .ce-sqrt-sign {
+      display: inline-flex;
+      align-items: center;
+      font-family: "Times New Roman", Cambria, Georgia, serif;
+      font-size: 1.24em;
+      font-weight: 700;
+      line-height: 1;
+      padding-right: 1px;
+      transform: translateY(1px);
+      user-select: none;
+    }
+
+    #calc-exam-root .ce-sqrt-body {
+      display: inline-flex;
+      align-items: center;
+      border-top: 1.8px solid currentColor;
+      padding: 1px 4px 0 3px;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    /* Stacked Fraction */
+    #calc-exam-root .ce-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+      font-size: 0.92em;
+    }
+
+    #calc-exam-root .ce-frac-num {
+      display: block;
+      padding: 0 4px 2px;
+      border-bottom: 1.6px solid currentColor;
+      text-align: center;
+      width: 100%;
+    }
+
+    #calc-exam-root .ce-frac-den {
+      display: block;
+      padding: 2px 4px 0;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* Integral with Optional Limits */
+    #calc-exam-root .ce-int-wrap {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+    }
+
+    #calc-exam-root .ce-int-sym {
+      font-size: 1.55em;
+      line-height: 1;
+      font-family: "Times New Roman", Georgia, serif;
+    }
+
+    #calc-exam-root .ce-int-limits {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.72em;
+      line-height: 1.1;
+      margin-left: 1px;
+      height: 1.95em;
+    }
+
+    /* Limit Operator */
+    #calc-exam-root .ce-lim-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      line-height: 1.05;
+    }
+
+    #calc-exam-root .ce-lim-word {
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    #calc-exam-root .ce-lim-sub {
+      font-size: 0.74em;
+    }
+
+    #calc-exam-root sup,
+    #calc-exam-root sub {
+      font-size: 0.74em;
+      line-height: 0;
+    }
+
+    @media (max-width: 600px) {
+      #calc-exam-root {
+        padding: 10px 8px 36px;
+      }
+      #calc-exam-root .ce-topbar {
+        padding: 12px;
+      }
+      #calc-exam-root .ce-q-card {
+        padding: 15px 13px;
+      }
+      #calc-exam-root .ce-options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <div class="ce-container">
+    <!-- Sticky Header & Live Telemetry -->
+    <header class="ce-topbar">
+      <div class="ce-title-group">
+        <span class="ce-badge">Thanaweya Amma • Mathematics (Languages)</span>
+        <h1 class="ce-main-title">Grade 12 Calculus &amp; Integration Exam</h1>
+        <p class="ce-subtitle">10 Core Problems • Vinculum Radicals • Precision Diagrams • Full Verification</p>
+      </div>
+
+      <div class="ce-hud-pills">
+        <div class="ce-pill">
+          <span class="ce-pill-label">Local Time</span>
+          <span class="ce-pill-val" id="ce-live-clock">--:--:-- --</span>
+        </div>
+        <div class="ce-pill">
+          <span class="ce-pill-label">Elapsed</span>
+          <span class="ce-pill-val" id="ce-timer">00:00</span>
+        </div>
+        <div class="ce-pill">
+          <span class="ce-pill-label">Answered</span>
+          <span class="ce-pill-val" id="ce-progress-text">0 / 10</span>
+        </div>
+      </div>
+
+      <div class="ce-progress-wrap" aria-hidden="true">
+        <div class="ce-progress-fill" id="ce-progress-bar"></div>
+      </div>
+    </header>
+
+    <!-- Comprehensive Scorecard (Appears on Verification) -->
+    <section class="ce-scorecard" id="ce-scorecard" aria-live="polite">
+      <div class="ce-score-header">
+        <div>
+          <h2 class="ce-score-title" id="ce-score-heading">Exam Verification Report</h2>
+          <p class="ce-score-remark" id="ce-score-remark"></p>
+        </div>
+        <button type="button" class="ce-btn ce-btn-slate" id="ce-top-reset-btn">Retake Exam</button>
+      </div>
+
+      <div class="ce-metrics-grid">
+        <div class="ce-metric-box">
+          <span class="ce-metric-num" id="ce-m-score">0 / 10</span>
+          <span class="ce-metric-lbl">Total Score</span>
+        </div>
+        <div class="ce-metric-box">
+          <span class="ce-metric-num" id="ce-m-pct">0%</span>
+          <span class="ce-metric-lbl">Percentage</span>
+        </div>
+        <div class="ce-metric-box ce-m-ok">
+          <span class="ce-metric-num" id="ce-m-correct">0</span>
+          <span class="ce-metric-lbl">Correct</span>
+        </div>
+        <div class="ce-metric-box ce-m-bad">
+          <span class="ce-metric-num" id="ce-m-wrong">0</span>
+          <span class="ce-metric-lbl">Incorrect</span>
+        </div>
+        <div class="ce-metric-box ce-m-blank">
+          <span class="ce-metric-num" id="ce-m-blank">0</span>
+          <span class="ce-metric-lbl">Unanswered</span>
+        </div>
+      </div>
+
+      <div class="ce-nav-chips" id="ce-nav-chips"></div>
+    </section>
+
+    <!-- Questions Container -->
+    <main class="ce-q-list" id="ce-questions-container"></main>
+
+    <!-- Bottom Verification & Reset Controls -->
+    <footer class="ce-actions-bar">
+      <button type="button" class="ce-btn ce-btn-gold" id="ce-verify-all-btn">
+        Verify All Answers &amp; Show Complete Solutions
+      </button>
+      <button type="button" class="ce-btn ce-btn-slate" id="ce-reset-btn">
+        Reset All
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         PURE HTML/CSS MATH FORMATTER HELPERS
+         Renders square roots with full horizontal overbars (vinculum) and
+         stacked fractions with zero external dependencies.
+         ===================================================================== */
+      function sqrt(radicand) {
+        return (
+          '<span class="ce-sqrt">' +
+            '<span class="ce-sqrt-sign">&radic;</span>' +
+            '<span class="ce-sqrt-body">' + radicand + '</span>' +
+          '</span>'
+        );
+      }
+
+      function frac(num, den) {
+        return (
+          '<span class="ce-frac">' +
+            '<span class="ce-frac-num">' + num + '</span>' +
+            '<span class="ce-frac-den">' + den + '</span>' +
+          '</span>'
+        );
+      }
+
+      function defInt(lower, upper) {
+        return (
+          '<span class="ce-int-wrap">' +
+            '<span class="ce-int-sym">&int;</span>' +
+            '<span class="ce-int-limits">' +
+              '<span>' + upper + '</span>' +
+              '<span>' + lower + '</span>' +
+            '</span>' +
+          '</span>'
+        );
+      }
+
+      function indefInt() {
+        return '<span class="ce-int-wrap"><span class="ce-int-sym">&int;</span></span>';
+      }
+
+      function lim(sub) {
+        return (
+          '<span class="ce-lim-wrap">' +
+            '<span class="ce-lim-word">lim</span>' +
+            '<span class="ce-lim-sub">' + sub + '</span>' +
+          '</span>'
+        );
+      }
+
+      function m(expr) {
+        return '<span class="ce-math">' + expr + '</span>';
+      }
+
+      /* =====================================================================
+         10 VERIFIED GRADE 12 CALCULUS & INTEGRATION QUESTIONS
+         Every question, diagram, answer key, and step-by-step derivation has
+         been mathematically verified.
+         ===================================================================== */
+      const QUESTIONS = [
+        {
+          id: 1,
+          topic: 'Tangent & Normal to a Curve',
+          prompt:
+            'The figure below illustrates the curve ' + m('<i>y</i> = ' + sqrt('2<i>x</i> + 1')) +
+            ' together with its tangent and normal lines at the point ' + m('<i>A</i>(4, 3)') +
+            '. Find the equation of the <strong>normal</strong> to the curve at ' + m('<i>A</i>') + '.',
+          svg: `
+            <svg viewBox="0 0 300 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graph of y = sqrt(2x+1) with Tangent and Normal at A(4,3)">
+              <defs>
+                <pattern id="ce-grid-q1" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="300" height="205" fill="url(#ce-grid-q1)" rx="8"/>
+              <!-- Axes: Origin O at (55, 168); 1 unit x = 26px, 1 unit y = 26px -->
+              <line x1="20" y1="168" x2="282" y2="168" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="55" y1="14" x2="55" y2="190" stroke="#0f172a" stroke-width="1.8"/>
+              <polygon points="282,168 275,164 275,172" fill="#0f172a"/>
+              <polygon points="55,14 51,21 59,21" fill="#0f172a"/>
+              <text x="272" y="159" font-size="11" font-weight="bold" fill="#0f172a">x</text>
+              <text x="62" y="24" font-size="11" font-weight="bold" fill="#0f172a">y</text>
+              <text x="42" y="182" font-size="10" font-weight="bold" fill="#475569">O</text>
+
+              <!-- Exact Curve y = sqrt(2x+1): (-0.5,0)->(42,168), (0,1)->(55,142), (1.5,2)->(94,116), (4,3)->(159,90), (7.5,4)->(250,64) -->
+              <path d="M 42 168 C 46 153, 50 146, 55 142 C 70 128, 81 122, 94 116 C 118 105, 138 97, 159 90 C 190 80, 222 72, 250 64"
+                    fill="none" stroke="#0f172a" stroke-width="2.6"/>
+
+              <!-- Tangent at A(4,3) -> (159, 90), slope = 1/3 -->
+              <line x1="60" y1="123" x2="258" y2="57" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,4"/>
+
+              <!-- Normal at A(4,3) -> (159, 90), slope = -3 -->
+              <line x1="133" y1="12" x2="191" y2="186" stroke="#2563eb" stroke-width="2.2"/>
+
+              <!-- Point A(4,3) -->
+              <circle cx="159" cy="90" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+              <text x="167" y="85" font-size="11" font-weight="bold" fill="#0f172a">A(4, 3)</text>
+              <text x="195" y="164" font-size="10.5" font-weight="bold" fill="#2563eb">Normal</text>
+              <text x="200" y="51" font-size="10.5" font-weight="bold" fill="#b45309">Tangent</text>
+            </svg>
+          `,
+          caption: 'Curve y = √(2x + 1) with Tangent and Normal at A(4, 3)',
+          options: [
+            m('3<i>x</i> + <i>y</i> = 15'),
+            m('<i>x</i> + 3<i>y</i> = 13'),
+            m('3<i>x</i> &minus; <i>y</i> = 9'),
+            m('<i>x</i> &minus; 3<i>y</i> = &minus;5')
+          ],
+          correctIndex: 0,
+          steps: [
+            '<strong>Step 1 (Slope of Tangent):</strong> Differentiate ' + m('<i>y</i> = ' + sqrt('2<i>x</i> + 1')) + ' with respect to ' + m('<i>x</i>') + ': ' +
+            m(frac('<i>dy</i>', '<i>dx</i>') + ' = ' + frac('2', '2' + sqrt('2<i>x</i> + 1')) + ' = ' + frac('1', sqrt('2<i>x</i> + 1'))) + '.',
+            '<strong>Step 2 (Evaluate at A(4, 3)):</strong> Substitute ' + m('<i>x</i> = 4') + ': ' +
+            m('<i>m</i><sub>t</sub> = ' + frac('1', sqrt('2(4) + 1')) + ' = ' + frac('1', sqrt('9')) + ' = ' + frac('1', '3')) + '.',
+            '<strong>Step 3 (Slope of Normal):</strong> Since the normal is perpendicular to the tangent, ' +
+            m('<i>m</i><sub>n</sub> = &minus;' + frac('1', '<i>m</i><sub>t</sub>') + ' = &minus;3') + '.',
+            '<strong>Step 4 (Equation of Normal):</strong> Using point-slope form at ' + m('<i>A</i>(4, 3)') + ': ' +
+            m('<i>y</i> &minus; 3 = &minus;3(<i>x</i> &minus; 4) &rArr; <i>y</i> &minus; 3 = &minus;3<i>x</i> + 12 &rArr; 3<i>x</i> + <i>y</i> = 15') + '.'
+          ]
+        },
+        {
+          id: 2,
+          topic: 'Related Time Rates',
+          prompt:
+            'A particle moves along the curve ' + m('<i>y</i> = ' + sqrt('<i>x</i><sup>2</sup> + 9')) +
+            '. If its ' + m('<i>x</i>') + '-coordinate increases at a constant rate of ' + m('4 units/s') +
+            ', find the rate of change of its ' + m('<i>y</i>') + '-coordinate at the instant when ' + m('<i>x</i> = 4') + '.',
+          options: [
+            m(frac('16', '5') + ' units/s'),
+            m(frac('12', '5') + ' units/s'),
+            m(frac('4', '5') + ' units/s'),
+            m('5 units/s')
+          ],
+          correctIndex: 0,
+          steps: [
+            '<strong>Step 1 (Differentiate with Respect to Time t):</strong> Given ' + m('<i>y</i> = ' + sqrt('<i>x</i><sup>2</sup> + 9')) + ', apply the chain rule: ' +
+            m(frac('<i>dy</i>', '<i>dt</i>') + ' = ' + frac('2<i>x</i>', '2' + sqrt('<i>x</i><sup>2</sup> + 9')) + ' &middot; ' + frac('<i>dx</i>', '<i>dt</i>') + ' = ' + frac('<i>x</i>', sqrt('<i>x</i><sup>2</sup> + 9')) + ' &middot; ' + frac('<i>dx</i>', '<i>dt</i>')) + '.',
+            '<strong>Step 2 (Substitute Instantaneous Values):</strong> At ' + m('<i>x</i> = 4') + ' and ' + m(frac('<i>dx</i>', '<i>dt</i>') + ' = 4') + ': ' +
+            m(frac('<i>dy</i>', '<i>dt</i>') + ' = ' + frac('4', sqrt('4<sup>2</sup> + 9')) + ' &times; 4 = ' + frac('16', sqrt('25')) + ' = ' + frac('16', '5') + ' units/s') + '.'
+          ]
+        },
+        {
+          id: 3,
+          topic: 'Chain Rule & Trigonometric Derivatives',
+          prompt:
+            'If ' + m('<i>y</i> = ' + sqrt('1 + tan(2<i>x</i>)')) + ', find the value of ' +
+            m(frac('<i>dy</i>', '<i>dx</i>')) + ' at ' + m('<i>x</i> = 0') + '.',
+          options: [
+            m('1'),
+            m('0'),
+            m('2'),
+            m(frac('1', '2'))
+          ],
+          correctIndex: 0,
+          steps: [
+            '<strong>Step 1 (Apply Chain Rule):</strong> Using ' + m(frac('<i>d</i>', '<i>dx</i>') + '(' + sqrt('<i>u</i>') + ') = ' + frac('<i>u</i>&prime;', '2' + sqrt('<i>u</i>'))) + ' with ' + m('<i>u</i> = 1 + tan(2<i>x</i>)') + ': ' +
+            m(frac('<i>dy</i>', '<i>dx</i>') + ' = ' + frac('2 sec<sup>2</sup>(2<i>x</i>)', '2' + sqrt('1 + tan(2<i>x</i>)')) + ' = ' + frac('sec<sup>2</sup>(2<i>x</i>)', sqrt('1 + tan(2<i>x</i>)'))) + '.',
+            '<strong>Step 2 (Evaluate at x = 0):</strong> Since ' + m('tan(0) = 0') + ' and ' + m('sec(0) = 1') + ': ' +
+            m(frac('<i>dy</i>', '<i>dx</i>') + ' = ' + frac('sec<sup>2</sup>(0)', sqrt('1 + tan(0)')) + ' = ' + frac('1', sqrt('1')) + ' = 1') + '.'
+          ]
+        },
+        {
+          id: 4,
+          topic: 'Behavior of Functions from f′(x) Graph',
+          prompt:
+            'The adjacent graph represents the <strong>first derivative</strong> ' + m('<i>y</i> = <i>f</i>&prime;(<i>x</i>)') +
+            ' of a polynomial function ' + m('<i>f</i>') + '. Which statement is <strong>true</strong>?',
+          svg: `
+            <svg viewBox="0 0 300 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graph of first derivative y = f'(x) = (x+1)(x-3)">
+              <defs>
+                <pattern id="ce-grid-q4" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="300" height="205" fill="url(#ce-grid-q4)" rx="8"/>
+              <!-- Origin at (125, 105); 1 unit x = 32px; parabola y = (x+1)(x-3), vertex at (1, -4) -> SVG (157, 158) -->
+              <line x1="15" y1="105" x2="285" y2="105" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="125" y1="14" x2="125" y2="190" stroke="#0f172a" stroke-width="1.8"/>
+              <polygon points="285,105 278,101 278,109" fill="#0f172a"/>
+              <polygon points="125,14 121,21 129,21" fill="#0f172a"/>
+              <text x="275" y="96" font-size="11" font-weight="bold" fill="#0f172a">x</text>
+              <text x="132" y="25" font-size="11" font-weight="bold" fill="#0f172a">y = f '(x)</text>
+
+              <!-- Exact Quadratic Curve for f'(x) = (x+1)(x-3) -->
+              <path d="M 67 42 Q 157 274 247 42" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+
+              <!-- Roots x = -1 and x = 3 -->
+              <circle cx="93" cy="105" r="4.4" fill="#dc2626"/>
+              <text x="75" y="122" font-size="11" font-weight="bold" fill="#0f172a">-1</text>
+              <circle cx="221" cy="105" r="4.4" fill="#dc2626"/>
+              <text x="225" y="122" font-size="11" font-weight="bold" fill="#0f172a">3</text>
+
+              <!-- Vertex of f'(x) at x = 1 -->
+              <circle cx="157" cy="158" r="4.4" fill="#059669"/>
+              <line x1="157" y1="105" x2="157" y2="158" stroke="#059669" stroke-dasharray="3,3"/>
+              <text x="153" y="98" font-size="11" font-weight="bold" fill="#059669">1</text>
+            </svg>
+          `,
+          caption: 'First Derivative Graph y = f′(x) with x-intercepts at −1 and 3, and vertex at x = 1',
+          options: [
+            m('<i>f</i>') + ' has a local minimum at ' + m('<i>x</i> = 3') + ' and an inflection point at ' + m('<i>x</i> = 1'),
+            m('<i>f</i>') + ' has a local maximum at ' + m('<i>x</i> = 3') + ' and an inflection point at ' + m('<i>x</i> = 1'),
+            m('<i>f</i>') + ' has a local minimum at ' + m('<i>x</i> = 1') + ' and an inflection point at ' + m('<i>x</i> = 3'),
+            m('<i>f</i>') + ' is concave up on ' + m('(&minus;&infin;, 1)')
+          ],
+          correctIndex: 0,
+          steps: [
+            '<strong>Step 1 (Local Extrema via Sign of f′(x)):</strong> From the graph, ' + m('<i>f</i>&prime;(<i>x</i>) = 0') + ' at ' + m('<i>x</i> = &minus;1') + ' and ' + m('<i>x</i> = 3') + '. ' +
+            'At ' + m('<i>x</i> = 3') + ', ' + m('<i>f</i>&prime;(<i>x</i>)') + ' changes from negative (' + m('&minus;1 &lt; <i>x</i> &lt; 3') + ') to positive (' + m('<i>x</i> &gt; 3') + '), so ' + m('<i>f</i>') + ' has a <strong>local minimum at x = 3</strong>.',
+            '<strong>Step 2 (Inflection Point via f″(x)):</strong> The derivative graph ' + m('<i>y</i> = <i>f</i>&prime;(<i>x</i>)') + ' decreases on ' + m('(&minus;&infin;, 1)') + ' (' + m('<i>f</i>&Prime;(<i>x</i>) &lt; 0') + ') and increases on ' + m('(1, &infin;)') + ' (' + m('<i>f</i>&Prime;(<i>x</i>) &gt; 0') + '). Since concavity changes at ' + m('<i>x</i> = 1') + ', ' + m('<i>f</i>') + ' has an <strong>inflection point at x = 1</strong>.'
+          ]
+        },
+        {
+          id: 5,
+          topic: 'Applications on Maximum & Minimum',
+          prompt:
+            'A rectangle is inscribed inside the upper semicircle ' + m('<i>y</i> = ' + sqrt('16 &minus; <i>x</i><sup>2</sup>')) +
+            ' with its base along the ' + m('<i>x</i>') + '-axis, as shown. Find the <strong>maximum possible area</strong> of the rectangle.',
+          svg: `
+            <svg viewBox="0 0 300 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rectangle inscribed inside semicircle y = sqrt(16 - x^2)">
+              <defs>
+                <pattern id="ce-grid-q5" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="300" height="185" fill="url(#ce-grid-q5)" rx="8"/>
+              <!-- Center O at (150, 150), Radius R = 4 -> 104px (26px per unit) -->
+              <line x1="20" y1="150" x2="280" y2="150" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="150" y1="16" x2="150" y2="174" stroke="#0f172a" stroke-width="1.8"/>
+              <polygon points="280,150 273,146 273,154" fill="#0f172a"/>
+              <polygon points="150,16 146,23 154,23" fill="#0f172a"/>
+
+              <!-- Semicircle R = 104px -->
+              <path d="M 46 150 A 104 104 0 0 1 254 150" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+
+              <!-- Optimal Inscribed Rectangle: x = 2*sqrt(2) -> 73.5px, y = 2*sqrt(2) -> 73.5px -->
+              <rect x="76.5" y="76.5" width="147" height="73.5" fill="rgba(250, 204, 21, 0.35)" stroke="#2563eb" stroke-width="2.2"/>
+
+              <circle cx="223.5" cy="76.5" r="4" fill="#dc2626"/>
+              <text x="229" y="73" font-size="10.5" font-weight="bold" fill="#0f172a">(x, y)</text>
+              <text x="182" y="164" font-size="10.5" font-weight="bold" fill="#2563eb">x</text>
+              <text x="112" y="164" font-size="10.5" font-weight="bold" fill="#2563eb">x</text>
+              <text x="34" y="164" font-size="10.5" font-weight="bold" fill="#0f172a">-4</text>
+              <text x="250" y="164" font-size="10.5" font-weight="bold" fill="#0f172a">4</text>
+              <text x="156" y="36" font-size="10.5" font-weight="bold" fill="#0f172a">y = √(16 - x²)</text>
+            </svg>
+          `,
+          caption: 'Rectangle Inscribed in Semicircle y = √(16 − x²) of Radius 4',
+          options: [
+            m('16 sq. units'),
+            m('8' + sqrt('2') + ' sq. units'),
+            m('32 sq. units'),
+            m('12 sq. units')
+          ],
+          correctIndex: 0,
+          steps: [
+            '<strong>Step 1 (Area Function):</strong> The rectangle has width ' + m('2<i>x</i>') + ' and height ' + m('<i>y</i> = ' + sqrt('16 &minus; <i>x</i><sup>2</sup>')) + ' for ' + m('0 &lt; <i>x</i> &lt; 4') + ': ' +
+            m('<i>A</i>(<i>x</i>) = 2<i>x</i>' + sqrt('16 &minus; <i>x</i><sup>2</sup>')) + '.',
+            '<strong>Step 2 (Critical Number):</strong> Differentiate and set ' + m('<i>A</i>&prime;(<i>x</i>) = 0') + ': ' +
+            m('<i>A</i>&prime;(<i>x</i>) = 2' + sqrt('16 &minus; <i>x</i><sup>2</sup>') + ' + 2<i>x</i> &middot; ' + frac('&minus;2<i>x</i>', '2' + sqrt('16 &minus; <i>x</i><sup>2</sup>')) + ' = ' + frac('32 &minus; 4<i>x</i><sup>2</sup>', sqrt('16 &minus; <i>x</i><sup>2</sup>')) + ' = 0') +
+            ' &rArr; ' + m('4<i>x</i><sup>2</sup> = 32 &rArr; <i>x</i><sup>2</sup> = 8 &rArr; <i>x</i> = 2' + sqrt('2')) + '.',
+            '<strong>Step 3 (Maximum Area):</strong> ' +
+            m('<i>A</i><sub>max</sub> = 2(2' + sqrt('2') + ')' + sqrt('16 &minus; 8') + ' = 4' + sqrt('2') + ' &middot; 2' + sqrt('2') + ' = 16 sq. units') + '.'
+          ]
+        },
+        {
+          id: 6,
+          topic: 'Exponential & Radical Limits',
+          prompt:
+            'Evaluate the limit: ' +
+            m(lim('<i>x</i> &rarr; 0') + ' ' + frac('<i>e</i><sup>3<i>x</i></sup> &minus; ' + sqrt('1 + 2<i>x</i>'), '<i>x</i>')),
+          options: [
+            m('2'),
+            m('3'),
+            m('1'),
+            m('4')
+          ],
+          correctIndex: 0,
+          steps: [
+            '<strong>Step 1 (Split the Limit):</strong> Add and subtract ' + m('1') + ' in the numerator: ' +
+            m(lim('<i>x</i> &rarr; 0') + ' ' + frac('<i>e</i><sup>3<i>x</i></sup> &minus; 1', '<i>x</i>') + ' &minus; ' + lim('<i>x</i> &rarr; 0') + ' ' + frac(sqrt('1 + 2<i>x</i>') + ' &minus; 1', '<i>x</i>')) + '.',
+            '<strong>Step 2 (Evaluate First Limit):</strong> ' +
+            m(lim('<i>x</i> &rarr; 0') + ' 3 &middot; ' + frac('<i>e</i><sup>3<i>x</i></sup> &minus; 1', '3<i>x</i>') + ' = 3(1) = 3') + '.',
+            '<strong>Step 3 (Evaluate Radical Limit via Conjugate):</strong> Multiply numerator and denominator by ' + m(sqrt('1 + 2<i>x</i>') + ' + 1') + ': ' +
+            m(lim('<i>x</i> &rarr; 0') + ' ' + frac('(1 + 2<i>x</i>) &minus; 1', '<i>x</i>(' + sqrt('1 + 2<i>x</i>') + ' + 1)') + ' = ' + lim('<i>x</i> &rarr; 0') + ' ' + frac('2', sqrt('1 + 2<i>x</i>') + ' + 1') + ' = ' + frac('2', '2') + ' = 1') + '.',
+            '<strong>Step 4 (Final Result):</strong> ' + m('3 &minus; 1 = 2') + '.'
+          ]
+        },
+        {
+          id: 7,
+          topic: 'Indefinite Integration by Substitution',
+          prompt:
+            'Find the indefinite integral: ' +
+            m(indefInt() + ' ' + frac('<i>x</i>', sqrt('<i>x</i><sup>2</sup> + 9')) + ' <i>dx</i>'),
+          options: [
+            m(sqrt('<i>x</i><sup>2</sup> + 9') + ' + <i>c</i>'),
+            m('2' + sqrt('<i>x</i><sup>2</sup> + 9') + ' + <i>c</i>'),
+            m(frac('1', '2') + sqrt('<i>x</i><sup>2</sup> + 9') + ' + <i>c</i>'),
+            m('ln(' + sqrt('<i>x</i><sup>2</sup> + 9') + ') + <i>c</i>')
+          ],
+          correctIndex: 0,
+          steps: [
+            '<strong>Step 1 (Rewrite in Power Form):</strong> Let ' + m('<i>u</i> = <i>x</i><sup>2</sup> + 9') + ', so ' + m('<i>du</i> = 2<i>x</i> <i>dx</i>') + ': ' +
+            m(indefInt() + ' ' + frac('<i>x</i>', sqrt('<i>x</i><sup>2</sup> + 9')) + ' <i>dx</i> = ' + frac('1', '2') + indefInt() + ' (<i>x</i><sup>2</sup> + 9)<sup>&minus;1/2</sup> (2<i>x</i>) <i>dx</i>') + '.',
+            '<strong>Step 2 (Apply Power Rule):</strong> ' +
+            m(frac('1', '2') + ' &middot; ' + frac('(<i>x</i><sup>2</sup> + 9)<sup>1/2</sup>', '1/2') + ' + <i>c</i> = ' + sqrt('<i>x</i><sup>2</sup> + 9') + ' + <i>c</i>') + '.'
+          ]
+        },
+        {
+          id: 8,
+          topic: 'Definite Trigonometric & Exponential Integral',
+          prompt:
+            'Evaluate the definite integral: ' +
+            m(defInt('0', frac('&pi;', '4')) + ' sec<sup>2</sup>(<i>x</i>) &middot; <i>e</i><sup>tan <i>x</i></sup> <i>dx</i>'),
+          options: [
+            m('<i>e</i> &minus; 1'),
+            m('<i>e</i>'),
+            m('<i>e</i> + 1'),
+            m('1 &minus; <i>e</i>')
+          ],
+          correctIndex: 0,
+          steps: [
+            '<strong>Step 1 (Recognize Derivative of Exponent):</strong> Since ' + m(frac('<i>d</i>', '<i>dx</i>') + '(tan <i>x</i>) = sec<sup>2</sup>(<i>x</i>)') + ', the antiderivative of ' + m('sec<sup>2</sup>(<i>x</i>) &middot; <i>e</i><sup>tan <i>x</i></sup>') + ' is simply ' + m('<i>e</i><sup>tan <i>x</i></sup>') + '.',
+            '<strong>Step 2 (Apply Fundamental Theorem of Calculus):</strong> ' +
+            m('[<i>e</i><sup>tan <i>x</i></sup>]<sub>0</sub><sup>&pi;/4</sup> = <i>e</i><sup>tan(&pi;/4)</sup> &minus; <i>e</i><sup>tan(0)</sup> = <i>e</i><sup>1</sup> &minus; <i>e</i><sup>0</sup> = <i>e</i> &minus; 1') + '.'
+          ]
+        },
+        {
+          id: 9,
+          topic: 'Area Between Two Curves',
+          prompt:
+            'Find the area of the shaded region bounded by the curve ' + m('<i>y</i> = ' + sqrt('<i>x</i>')) +
+            ' and the line ' + m('<i>y</i> = ' + frac('1', '2') + '<i>x</i>') + ', as shown in the figure.',
+          svg: `
+            <svg viewBox="0 0 300 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shaded area bounded by y = sqrt(x) and y = x/2 from (0,0) to (4,2)">
+              <defs>
+                <pattern id="ce-grid-q9" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="300" height="205" fill="url(#ce-grid-q9)" rx="8"/>
+              <!-- Origin O at (38, 168); 1 unit x = 48px, 1 unit y = 56px -->
+              <!-- (0,0)->(38,168), (1,1)->(86,112), (4,2)->(230,56) -->
+              <line x1="20" y1="168" x2="282" y2="168" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="38" y1="14" x2="38" y2="190" stroke="#0f172a" stroke-width="1.8"/>
+              <polygon points="282,168 275,164 275,172" fill="#0f172a"/>
+              <polygon points="38,14 34,21 42,21" fill="#0f172a"/>
+              <text x="272" y="159" font-size="11" font-weight="bold" fill="#0f172a">x</text>
+              <text x="45" y="24" font-size="11" font-weight="bold" fill="#0f172a">y</text>
+              <text x="24" y="182" font-size="10" font-weight="bold" fill="#475569">O</text>
+
+              <!-- Shaded Region -->
+              <path d="M 38 168 C 52 138, 67 123, 86 112 C 123 90, 176 71, 230 56 L 38 168 Z"
+                    fill="rgba(250, 204, 21, 0.38)" stroke="none"/>
+
+              <!-- Curve y = sqrt(x) -->
+              <path d="M 38 168 C 52 138, 67 123, 86 112 C 123 90, 176 71, 230 56 C 246 51.5, 258 48, 270 45"
+                    fill="none" stroke="#0f172a" stroke-width="2.5"/>
+
+              <!-- Line y = x/2 -->
+              <line x1="38" y1="168" x2="262" y2="37.3" stroke="#2563eb" stroke-width="2.2"/>
+
+              <!-- Intersection Points -->
+              <circle cx="38" cy="168" r="4.2" fill="#dc2626"/>
+              <circle cx="230" cy="56" r="4.8" fill="#dc2626"/>
+              <text x="214" y="42" font-size="11" font-weight="bold" fill="#0f172a">(4, 2)</text>
+              <text x="98" y="74" font-size="11" font-weight="bold" fill="#0f172a">y = √x</text>
+              <text x="155" y="132" font-size="11" font-weight="bold" fill="#2563eb">y = ½x</text>
+            </svg>
+          `,
+          caption: 'Region Bounded by y = √x and y = ½x Intersecting at (0, 0) and (4, 2)',
+          options: [
+            m(frac('4', '3') + ' sq. units'),
+            m(frac('8', '3') + ' sq. units'),
+            m(frac('2', '3') + ' sq. units'),
+            m('2 sq. units')
+          ],
+          correctIndex: 0,
+          steps: [
+            '<strong>Step 1 (Find Intersection Points):</strong> Set ' + m(sqrt('<i>x</i>') + ' = ' + frac('1', '2') + '<i>x</i>') + '. Squaring both sides gives ' + m('<i>x</i> = ' + frac('1', '4') + '<i>x</i><sup>2</sup> &rArr; <i>x</i>(<i>x</i> &minus; 4) = 0') + ', so ' + m('<i>x</i> = 0') + ' and ' + m('<i>x</i> = 4') + '.',
+            '<strong>Step 2 (Set Up Definite Integral):</strong> On ' + m('[0, 4]') + ', ' + m(sqrt('<i>x</i>') + ' &ge; ' + frac('1', '2') + '<i>x</i>') + ': ' +
+            m('<i>A</i> = ' + defInt('0', '4') + ' (' + sqrt('<i>x</i>') + ' &minus; ' + frac('1', '2') + '<i>x</i>) <i>dx</i> = ' + defInt('0', '4') + ' (<i>x</i><sup>1/2</sup> &minus; ' + frac('1', '2') + '<i>x</i>) <i>dx</i>') + '.',
+            '<strong>Step 3 (Evaluate):</strong> ' +
+            m('<i>A</i> = [' + frac('2', '3') + '<i>x</i><sup>3/2</sup> &minus; ' + frac('1', '4') + '<i>x</i><sup>2</sup>]<sub>0</sub><sup>4</sup> = ' + frac('2', '3') + '(8) &minus; ' + frac('16', '4') + ' = ' + frac('16', '3') + ' &minus; 4 = ' + frac('4', '3') + ' sq. units') + '.'
+          ]
+        },
+        {
+          id: 10,
+          topic: 'Volumes of Solids of Revolution',
+          prompt:
+            'Find the volume of the solid generated by revolving the shaded quarter-disk bounded by ' +
+            m('<i>y</i> = ' + sqrt('4 &minus; <i>x</i><sup>2</sup>')) + ', ' + m('<i>x</i> = 0') + ', ' + m('<i>x</i> = 2') +
+            ', and the ' + m('<i>x</i>') + '-axis one complete revolution about the ' + m('<i>x</i>') + '-axis.',
+          svg: `
+            <svg viewBox="0 0 300 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quarter-disk bounded by y = sqrt(4 - x^2) revolved about x-axis">
+              <defs>
+                <pattern id="ce-grid-q10" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="300" height="205" fill="url(#ce-grid-q10)" rx="8"/>
+              <!-- Origin O at (72, 138), radius = 88px -->
+              <line x1="20" y1="138" x2="275" y2="138" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="72" y1="14" x2="72" y2="190" stroke="#0f172a" stroke-width="1.8"/>
+              <polygon points="275,138 268,134 268,142" fill="#0f172a"/>
+              <polygon points="72,14 68,21 76,21" fill="#0f172a"/>
+              <text x="266" y="129" font-size="11" font-weight="bold" fill="#0f172a">x</text>
+              <text x="79" y="24" font-size="11" font-weight="bold" fill="#0f172a">y</text>
+              <text x="58" y="152" font-size="10" font-weight="bold" fill="#475569">O</text>
+
+              <!-- Shaded Quarter Disk of radius 2 (88px) -->
+              <path d="M 72 138 L 72 50 A 88 88 0 0 1 160 138 Z"
+                    fill="rgba(37, 99, 235, 0.22)" stroke="#2563eb" stroke-width="2.4"/>
+
+              <!-- 3D Revolution Ellipse Indicator -->
+              <ellipse cx="104" cy="138" rx="11" ry="28" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4,3"/>
+              <polygon points="94,127 90,134 98,134" fill="#d97706"/>
+
+              <text x="165" y="153" font-size="11" font-weight="bold" fill="#0f172a">2</text>
+              <text x="56" y="48" font-size="11" font-weight="bold" fill="#0f172a">2</text>
+              <text x="134" y="72" font-size="11" font-weight="bold" fill="#1e3a8a">y = √(4 − x²)</text>
+              <text x="172" y="178" font-size="10.5" font-weight="bold" fill="#b45309">Revolve about x-axis</text>
+            </svg>
+          `,
+          caption: 'Quarter-Disk Bounded by y = √(4 − x²) Revolved About the x-axis',
+          options: [
+            m(frac('16', '3') + '&pi; cubic units'),
+            m(frac('32', '3') + '&pi; cubic units'),
+            m('8&pi; cubic units'),
+            m('4&pi; cubic units')
+          ],
+          correctIndex: 0,
+          steps: [
+            '<strong>Step 1 (Disk Method Formula):</strong> Revolving around the ' + m('<i>x</i>') + '-axis from ' + m('<i>x</i> = 0') + ' to ' + m('<i>x</i> = 2') + ': ' +
+            m('<i>V</i> = &pi; ' + defInt('0', '2') + ' <i>y</i><sup>2</sup> <i>dx</i> = &pi; ' + defInt('0', '2') + ' (' + sqrt('4 &minus; <i>x</i><sup>2</sup>') + ')<sup>2</sup> <i>dx</i> = &pi; ' + defInt('0', '2') + ' (4 &minus; <i>x</i><sup>2</sup>) <i>dx</i>') + '.',
+            '<strong>Step 2 (Integrate &amp; Substitute Limits):</strong> ' +
+            m('<i>V</i> = &pi; [4<i>x</i> &minus; ' + frac('<i>x</i><sup>3</sup>', '3') + ']<sub>0</sub><sup>2</sup> = &pi; (8 &minus; ' + frac('8', '3') + ') = ' + frac('16', '3') + '&pi; cubic units') + '.'
+          ]
+        }
+      ];
+
+      const LETTERS = ['A', 'B', 'C', 'D'];
+      const userAnswers = new Array(QUESTIONS.length).fill(null);
+      let isSubmitted = false;
+      let startTime = Date.now();
+      let timerInterval = null;
+
+      /* =====================================================================
+         LIVE 12-HOUR LATIN CLOCK (NO DATE) & ELAPSED TIMER
+         ===================================================================== */
+      function updateClocks() {
+        const now = new Date();
+        let hours = now.getHours();
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        const ampm = hours >= 12 ? 'PM' : 'AM';
+        hours = hours % 12;
+        if (hours === 0) hours = 12;
+        const clockEl = document.getElementById('ce-live-clock');
+        if (clockEl) {
+          clockEl.textContent = String(hours).padStart(2, '0') + ':' + minutes + ':' + seconds + ' ' + ampm;
+        }
+
+        if (!isSubmitted) {
+          const elapsedSec = Math.floor((Date.now() - startTime) / 1000);
+          const mins = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+          const secs = String(elapsedSec % 60).padStart(2, '0');
+          const timerEl = document.getElementById('ce-timer');
+          if (timerEl) {
+            timerEl.textContent = mins + ':' + secs;
+          }
+        }
+      }
+
+      /* =====================================================================
+         RENDER QUESTIONS & OPTIONS
+         ===================================================================== */
+      function renderQuestions() {
+        const container = document.getElementById('ce-questions-container');
+        container.innerHTML = '';
+
+        QUESTIONS.forEach((q, qIdx) => {
+          const card = document.createElement('article');
+          card.className = 'ce-q-card';
+          card.id = 'ce-q-card-' + qIdx;
+
+          const diagramHtml = q.svg
+            ? '<div class="ce-smartboard">' +
+                q.svg +
+                '<div class="ce-board-caption">' + q.caption + '</div>' +
+              '</div>'
+            : '';
+
+          const optionsHtml = q.options
+            .map((optHtml, optIdx) => {
+              return (
+                '<button type="button" class="ce-opt-btn" data-q="' + qIdx + '" data-opt="' + optIdx + '">' +
+                  '<span class="ce-opt-letter">' + LETTERS[optIdx] + '</span>' +
+                  '<span class="ce-opt-content">' + optHtml + '</span>' +
+                '</button>'
+              );
+            })
+            .join('');
+
+          const stepsHtml = q.steps
+            .map((step) => '<div class="ce-sol-step">' + step + '</div>')
+            .join('');
+
+          card.innerHTML =
+            '<div class="ce-q-head">' +
+              '<div class="ce-q-num">' +
+                '<span>Question ' + q.id + ' of ' + QUESTIONS.length + '</span>' +
+                '<span class="ce-q-topic">' + q.topic + '</span>' +
+              '</div>' +
+              '<span class="ce-q-status-pill" id="ce-q-status-' + qIdx + '"></span>' +
+            '</div>' +
+            '<p class="ce-q-prompt">' + q.prompt + '</p>' +
+            diagramHtml +
+            '<div class="ce-options-grid" role="radiogroup" aria-label="Options for Question ' + q.id + '">' +
+              optionsHtml +
+            '</div>' +
+            '<div class="ce-solution-board" id="ce-sol-board-' + qIdx + '">' +
+              '<div class="ce-sol-title">' +
+                '<span>Step-by-Step Model Solution — Q' + q.id + '</span>' +
+                '<span>Correct Choice: (' + LETTERS[q.correctIndex] + ')</span>' +
+              '</div>' +
+              '<div class="ce-sol-body">' + stepsHtml + '</div>' +
+            '</div>';
+
+          container.appendChild(card);
+        });
+
+        // Attach option click listeners
+        container.querySelectorAll('.ce-opt-btn').forEach((btn) => {
+          btn.addEventListener('click', function () {
+            if (isSubmitted) return;
+            const qIdx = parseInt(this.getAttribute('data-q'), 10);
+            const optIdx = parseInt(this.getAttribute('data-opt'), 10);
+            selectOption(qIdx, optIdx);
+          });
+        });
+      }
+
+      function selectOption(qIdx, optIdx) {
+        userAnswers[qIdx] = optIdx;
+        const card = document.getElementById('ce-q-card-' + qIdx);
+        card.querySelectorAll('.ce-opt-btn').forEach((btn, idx) => {
+          btn.classList.toggle('ce-selected', idx === optIdx);
+        });
+        updateProgress();
+      }
+
+      function updateProgress() {
+        const answeredCount = userAnswers.filter((ans) => ans !== null).length;
+        const total = QUESTIONS.length;
+        document.getElementById('ce-progress-text').textContent = answeredCount + ' / ' + total;
+        document.getElementById('ce-progress-bar').style.width = Math.round((answeredCount / total) * 100) + '%';
+      }
+
+      /* =====================================================================
+         STRICT PER-QUESTION VERIFICATION (INCLUDING UNANSWERED / BLANK ITEMS)
+         ===================================================================== */
+      function verifyAllQuestions() {
+        isSubmitted = true;
+
+        let correctCount = 0;
+        let wrongCount = 0;
+        let blankCount = 0;
+
+        const chipsContainer = document.getElementById('ce-nav-chips');
+        chipsContainer.innerHTML = '';
+
+        QUESTIONS.forEach((q, qIdx) => {
+          const chosen = userAnswers[qIdx];
+          const card = document.getElementById('ce-q-card-' + qIdx);
+          const statusPill = document.getElementById('ce-q-status-' + qIdx);
+          const solBoard = document.getElementById('ce-sol-board-' + qIdx);
+          const optionBtns = card.querySelectorAll('.ce-opt-btn');
+
+          // Disable option buttons after grading
+          optionBtns.forEach((btn, idx) => {
+            btn.disabled = true;
+            btn.classList.remove('ce-selected');
+            if (idx === q.correctIndex) {
+              btn.classList.add('ce-opt-correct');
+            } else if (chosen !== null && idx === chosen && chosen !== q.correctIndex) {
+              btn.classList.add('ce-opt-wrong');
+            }
+          });
+
+          // Create navigation chip for quick jumping
+          const chip = document.createElement('button');
+          chip.type = 'button';
+
+          if (chosen === null) {
+            // Explicitly verify unanswered / blank questions
+            blankCount++;
+            card.classList.add('ce-state-blank');
+            statusPill.textContent = 'Unanswered (Blank) — 0 / 1 pt | Correct: (' + LETTERS[q.correctIndex] + ')';
+            statusPill.className = 'ce-q-status-pill ce-show ce-st-blank';
+            chip.className = 'ce-chip ce-chip-blank';
+            chip.textContent = 'Q' + q.id + ': Blank';
+          } else if (chosen === q.correctIndex) {
+            correctCount++;
+            card.classList.add('ce-state-correct');
+            statusPill.textContent = 'Correct (' + LETTERS[chosen] + ') — 1 / 1 pt';
+            statusPill.className = 'ce-q-status-pill ce-show ce-st-ok';
+            chip.className = 'ce-chip ce-chip-correct';
+            chip.textContent = 'Q' + q.id + ': ✓';
+          } else {
+            wrongCount++;
+            card.classList.add('ce-state-wrong');
+            statusPill.textContent = 'Incorrect (' + LETTERS[chosen] + ') — 0 / 1 pt | Correct: (' + LETTERS[q.correctIndex] + ')';
+            statusPill.className = 'ce-q-status-pill ce-show ce-st-bad';
+            chip.className = 'ce-chip ce-chip-wrong';
+            chip.textContent = 'Q' + q.id + ': ✗';
+          }
+
+          chip.addEventListener('click', function () {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+          chipsContainer.appendChild(chip);
+
+          // Always reveal the crisp white smartboard step-by-step solution
+          solBoard.classList.add('ce-visible');
+        });
+
+        // Update Scorecard Metrics
+        const total = QUESTIONS.length;
+        const pct = Math.round((correctCount / total) * 100);
+        document.getElementById('ce-m-score').textContent = correctCount + ' / ' + total;
+        document.getElementById('ce-m-pct').textContent = pct + '%';
+        document.getElementById('ce-m-correct').textContent = String(correctCount);
+        document.getElementById('ce-m-wrong').textContent = String(wrongCount);
+        document.getElementById('ce-m-blank').textContent = String(blankCount);
+
+        let remark = 'Review the step-by-step white smartboard solutions below to master every problem.';
+        if (pct === 100) {
+          remark = 'Perfect Score (10/10)! Outstanding mastery of Grade 12 Calculus & Integration.';
+        } else if (pct >= 80) {
+          remark = 'Excellent work! Review any missed or unanswered questions below.';
+        } else if (pct >= 50) {
+          remark = 'Good effort. Study the step-by-step derivations below to boost your score.';
+        }
+
+        if (blankCount > 0) {
+          remark += ' Notice: ' + blankCount + ' question(s) were left unanswered and verified as 0 points.';
+        }
+        document.getElementById('ce-score-remark').textContent = remark;
+
+        const scorecard = document.getElementById('ce-scorecard');
+        scorecard.classList.add('ce-visible');
+        scorecard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      /* =====================================================================
+         RESET EXAM STATE
+         ===================================================================== */
+      function resetExam() {
+        isSubmitted = false;
+        userAnswers.fill(null);
+        startTime = Date.now();
+        document.getElementById('ce-scorecard').classList.remove('ce-visible');
+        renderQuestions();
+        updateProgress();
+        updateClocks();
+        document.getElementById('calc-exam-root').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      /* =====================================================================
+         INITIALIZATION
+         ===================================================================== */
+      function initExam() {
+        renderQuestions();
+        updateProgress();
+        updateClocks();
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(updateClocks, 1000);
+
+        document.getElementById('ce-verify-all-btn').addEventListener('click', verifyAllQuestions);
+        document.getElementById('ce-reset-btn').addEventListener('click', resetExam);
+        document.getElementById('ce-top-reset-btn').addEventListener('click', resetExam);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initExam);
+      } else {
+        initExam();
+      }
+    })();
+  </script>
+</section>
+
+</body>
+</html>
+```
