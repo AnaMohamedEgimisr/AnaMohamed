@@ -1,4 +1,1359 @@
 
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>امتحان الهندسة وحساب المثلثات الشامل - الصف الثالث الإعدادي</title>
+    <!-- استدعاء خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --navy-deep: #060b19;
+            --navy-mid: #0d162c;
+            --slate-glass: rgba(18, 29, 56, 0.68);
+            --gold-primary: #d4af37;
+            --gold-light: #f3d06b;
+            --gold-border: rgba(212, 175, 55, 0.32);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at 15% 15%, #132244 0%, #091124 45%, #040812 100%);
+            background-attachment: fixed;
+            color: #f1f5f9;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* خلفيات هندسية زخرفية خفيفة */
+        .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* البطاقات الزجاجية */
+        .glass-card {
+            background: var(--slate-glass);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--gold-border);
+            box-shadow: 0 10px 35px -5px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(243, 208, 107, 0.5);
+        }
+
+        .glass-header {
+            background: rgba(8, 14, 30, 0.85);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--gold-border);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        /* تدرج ذهبي للنصوص والأزرار */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #f7df8b 0%, #d4af37 55%, #b58e22 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-btn {
+            background: linear-gradient(135deg, #e2be4b 0%, #c59b27 100%);
+            color: #070d1d;
+            font-weight: 800;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .gold-btn:hover {
+            background: linear-gradient(135deg, #f3d06b 0%, #d4af37 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .gold-btn:active {
+            transform: translateY(0);
+        }
+
+        /* =========================================================
+           التنسيق الرياضي المعزول الاتجاه (STRICT LTR MATH FORMATTING)
+           ========================================================= */
+        .math-ltr {
+            direction: ltr !important;
+            unicode-bidi: isolate;
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+            font-size: 1.16rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            color: #ffffff;
+            background: rgba(10, 18, 38, 0.65);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            padding: 2px 9px;
+            margin: 1px 4px;
+            border-radius: 8px;
+            vertical-align: middle;
+            line-height: 1.4;
+        }
+
+        .math-ltr.inline-clean {
+            background: transparent;
+            border: none;
+            padding: 0 3px;
+            margin: 0 2px;
+        }
+
+        .math-ltr.block-eq {
+            display: flex;
+            width: fit-content;
+            max-width: 100%;
+            margin: 8px 0;
+            padding: 8px 14px;
+            background: rgba(7, 13, 28, 0.78);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            font-size: 1.2rem;
+        }
+
+        /* الكسور الاعتيادية بشرطة أفقية ممتدة حقيقية */
+        .math-frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 3px;
+            line-height: 1.15;
+            font-size: 0.96em;
+        }
+
+        .math-frac > .num {
+            border-bottom: 1.6px solid currentColor;
+            padding: 0 5px 2px 5px;
+            text-align: center;
+            width: 100%;
+            display: block;
+        }
+
+        .math-frac > .den {
+            padding: 2px 5px 0 5px;
+            text-align: center;
+            width: 100%;
+            display: block;
+        }
+
+        /* الجذر التربيعي بشرطة علوية ممتدة (Overbar) تغطي ما تحت الجذر بالكامل */
+        .math-sqrt {
+            display: inline-flex;
+            align-items: stretch;
+            vertical-align: middle;
+            margin: 0 2px;
+        }
+
+        .math-sqrt > .rad-sym {
+            font-family: 'Times New Roman', serif;
+            font-size: 1.22em;
+            line-height: 1;
+            padding-right: 1px;
+            display: inline-flex;
+            align-items: center;
+            transform: translateY(1px);
+        }
+
+        .math-sqrt > .rad-body {
+            border-top: 1.6px solid currentColor;
+            padding: 1px 4px 0 3px;
+            display: inline-block;
+            line-height: 1.25;
+        }
+
+        /* الأسس */
+        .math-sup {
+            font-size: 0.74em;
+            vertical-align: super;
+            line-height: 0;
+            margin-left: 1px;
+        }
+
+        /* خيارات الاختيار من متعدد */
+        .option-label {
+            background: rgba(12, 21, 43, 0.72);
+            border: 1.5px solid rgba(148, 163, 184, 0.22);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .option-label:hover {
+            border-color: rgba(212, 175, 55, 0.65);
+            background: rgba(24, 38, 72, 0.85);
+        }
+
+        .option-label.selected {
+            border-color: #d4af37;
+            background: rgba(212, 175, 55, 0.16);
+            box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35);
+        }
+
+        .option-label.correct-opt {
+            border-color: #10b981 !important;
+            background: rgba(16, 185, 129, 0.18) !important;
+        }
+
+        .option-label.wrong-opt {
+            border-color: #f43f5e !important;
+            background: rgba(244, 63, 94, 0.18) !important;
+        }
+
+        /* حقل الإدخال الرياضي */
+        .math-input {
+            direction: ltr !important;
+            unicode-bidi: isolate;
+            font-family: 'Cambria Math', 'Times New Roman', monospace, sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: rgba(6, 11, 25, 0.9);
+            border: 1.5px solid rgba(212, 175, 55, 0.45);
+            color: #f8fafc;
+            transition: all 0.2s ease;
+        }
+
+        .math-input:focus {
+            outline: none;
+            border-color: #f3d06b;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+
+        /* أزرار لوحة الرموز المساعدة */
+        .sym-key {
+            direction: ltr;
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            background: rgba(30, 44, 78, 0.85);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #f3d06b;
+            font-weight: 700;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+
+        .sym-key:hover {
+            background: rgba(212, 175, 55, 0.25);
+            border-color: #f3d06b;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .sym-key:active {
+            transform: scale(0.95);
+        }
+
+        /* أنيميشن ظهور الحل */
+        @keyframes slideFadeIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-reveal {
+            animation: slideFadeIn 0.3s ease-out forwards;
+        }
+
+        /* شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060b19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(212, 175, 55, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-grid-pattern antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+    <!-- الترويسة العلوية المثبتة -->
+    <header class="glass-header sticky top-0 z-40 w-full">
+        <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                <!-- العنوان واسم الأكاديمية -->
+                <div class="flex items-start sm:items-center gap-3">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-amber-400/20 to-amber-600/10 border border-amber-400/40 flex items-center justify-center shrink-0 shadow-lg">
+                        <!-- أيقونة هندسية SVG -->
+                        <svg class="w-7 h-7 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <polygon points="3 20 21 20 3 4 3 20"></polygon>
+                            <rect x="3" y="16" width="4" height="4"></rect>
+                            <path d="M15 20a6 6 0 0 1 2.2-4.6"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs sm:text-sm font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                                أكاديمية الملط رياضيات - إعداد أ. محمد الملط
+                            </span>
+                        </div>
+                        <h1 class="text-base sm:text-xl md:text-2xl font-black gold-gradient-text mt-1 leading-snug">
+                            امتحان الهندسة وحساب المثلثات الشامل - الصف الثالث الإعدادي - الترم الأول
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- المؤقت التنازلي وشريط التقدم -->
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4 bg-slate-950/60 border border-amber-500/25 rounded-2xl px-3.5 py-2.5">
+                    <!-- المؤقت -->
+                    <div class="flex items-center gap-2.5">
+                        <div id="timer-icon-box" class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="12" cy="13" r="8"></circle>
+                                <path d="M12 9v4l2.5 2.5"></path>
+                                <path d="M9 2h6"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-[11px] text-slate-400 font-semibold">الزمن المتبقي</div>
+                            <div id="timer-display" dir="ltr" class="text-lg sm:text-xl font-black tracking-wider text-amber-300 font-mono">
+                                45:00
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="h-8 w-[1px] bg-slate-700/70 hidden sm:block"></div>
+
+                    <!-- شريط التقدم -->
+                    <div class="flex-1 sm:w-44 md:w-52">
+                        <div class="flex justify-between items-center text-xs mb-1">
+                            <span class="text-slate-300 font-semibold">نسبة الإنجاز</span>
+                            <span id="progress-text" class="font-bold text-amber-300">0 / 18 (0%)</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-800/90 rounded-full overflow-hidden border border-slate-700/80">
+                            <div id="progress-bar" class="h-full bg-gradient-to-l from-amber-300 via-amber-400 to-amber-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط الفلترة حسب الوحدات -->
+            <div class="mt-3 pt-3 border-t border-slate-800/80 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="filter-bar">
+                <button data-filter="all" class="filter-btn active-filter shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20">
+                    الكل (18 سؤال)
+                </button>
+                <button data-filter="unit4" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-900/80 text-slate-300 border border-amber-500/25 hover:border-amber-400/60">
+                    الوحدة الرابعة: حساب المثلثات (6)
+                </button>
+                <button data-filter="unit5_part1" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-900/80 text-slate-300 border border-amber-500/25 hover:border-amber-400/60">
+                    الوحدة الخامسة (1): البعد والمنتصف (6)
+                </button>
+                <button data-filter="unit5_part2" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-900/80 text-slate-300 border border-amber-500/25 hover:border-amber-400/60">
+                    الوحدة الخامسة (2): الميل ومعادلة المستقيم (6)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي للامتحان -->
+    <main class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+        <!-- بطاقة إرشادات سريعة -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300 shrink-0 mt-0.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 16v-4"></path>
+                        <path d="M12 8h.01"></path>
+                    </svg>
+                </div>
+                <div class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    <span class="font-bold text-amber-300">تعليمات الامتحان:</span>
+                    يتكون الامتحان من <span class="font-bold text-white">18 سؤالاً</span> (12 اختيار من متعدد + 6 إكمال). يمكنك الضغط على زر <span class="text-amber-300 font-bold">"تحقق من الإجابة"</span> داخل أي سؤال في أي وقت لمراجعة خطوات الحل التفصيلية، واستخدام لوحة الرموز المساعدة في أسئلة الإكمال.
+                </div>
+            </div>
+            <button onclick="checkAllQuestions()" class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800/90 hover:bg-slate-700 text-amber-300 border border-amber-400/35 transition-all">
+                تصحيح جميع الأسئلة دفعة واحدة
+            </button>
+        </div>
+
+        <!-- حاوية الأسئلة -->
+        <div id="questions-container" class="space-y-6">
+            <!-- يتم توليد الأسئلة الـ 18 هنا عبر JavaScript -->
+        </div>
+
+        <!-- قسم إنهاء الامتحان وعرض النتيجة النهائية -->
+        <div class="mt-10 glass-card rounded-3xl p-6 sm:p-8 text-center border-amber-400/40">
+            <h2 class="text-xl sm:text-2xl font-black gold-gradient-text mb-2">هل انتهيت من مراجعة جميع إجاباتك؟</h2>
+            <p class="text-slate-300 text-sm sm:text-base mb-6 max-w-xl mx-auto">
+                اضغط على الزر أدناه لاحتساب الدرجة الكلية من 18 وعرض تقرير الأداء التفصيلي لكل وحدة من وحدات المنهج.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <button onclick="finishExam()" class="gold-btn px-7 py-3.5 rounded-2xl text-base sm:text-lg flex items-center gap-2.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path d="M9 12l2 2 4-4"></path>
+                        <circle cx="12" cy="12" r="10"></circle>
+                    </svg>
+                    <span>إنهاء الامتحان وعرض النتيجة النهائية</span>
+                </button>
+                <button onclick="resetExam()" class="px-6 py-3.5 rounded-2xl text-sm sm:text-base font-bold bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-600/60 transition-all">
+                    إعادة الامتحان من جديد
+                </button>
+            </div>
+        </div>
+
+        <!-- لوحة النتيجة النهائية (تظهر عند الضغط على إنهاء الامتحان) -->
+        <div id="final-report-card" class="hidden mt-8 glass-card rounded-3xl p-6 sm:p-8 border-2 border-amber-400/60 animate-reveal">
+            <!-- يُملأ ديناميكياً عند إنهاء الامتحان -->
+        </div>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="max-w-5xl mx-auto px-4 py-8 text-center text-xs sm:text-sm text-slate-400 border-t border-slate-800/60 mt-8">
+        <p class="font-bold text-amber-300/90">أكاديمية الملط رياضيات - إعداد أ. محمد الملط</p>
+        <p class="mt-1">الصف الثالث الإعدادي - الفصل الدراسي الأول (الهندسة وحساب المثلثات)</p>
+    </footer>
+
+    <!-- نافذة تنبيه مخصصة بديلة لـ alert() -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-md w-full p-6 border-amber-400/50 text-center animate-reveal">
+            <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 6v6l4 2"></path>
+                </svg>
+            </div>
+            <h3 id="modal-title" class="text-xl font-black text-amber-300 mb-2">انتهى وقت الامتحان!</h3>
+            <p id="modal-message" class="text-slate-200 text-sm sm:text-base mb-6 leading-relaxed">
+                لقد انتهت مدة الـ 45 دقيقة المخصصة للامتحان. تم تصحيح إجاباتك وعرض النتيجة النهائية.
+            </p>
+            <button onclick="closeModal()" class="gold-btn w-full py-3 rounded-xl text-base">
+                عرض التقرير والحلول التفصيلية
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           دوال مساعدة لبناء التعبيرات الرياضية المعزولة الاتجاه (Strict LTR Math)
+           ========================================================================= */
+        const M = (expr, block = false) => `<span dir="ltr" class="math-ltr ${block ? 'block-eq' : ''}">${expr}</span>`;
+        const Mc = (expr) => `<span dir="ltr" class="math-ltr inline-clean">${expr}</span>`;
+        const F = (num, den) => `<span class="math-frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+        const S = (body) => `<span class="math-sqrt"><span class="rad-sym">&radic;</span><span class="rad-body">${body}</span></span>`;
+        const Sup = (base, exp) => `${base}<span class="math-sup">${exp}</span>`;
+
+        /* =========================================================================
+           قاعدة بيانات الأسئلة الـ 18 الشاملة لمنهج الهندسة وحساب المثلثات (3 إعدادي)
+           ========================================================================= */
+        const examQuestions = [
+            // ================= الوحدة الرابعة: حساب المثلثات (6 أسئلة) =================
+            {
+                id: 1,
+                unit: 'unit4',
+                unitName: 'الوحدة الرابعة: حساب المثلثات',
+                type: 'mcq',
+                prompt: `في المثلث ${M('ABC')} القائم الزاوية في ${M('B')}، إذا كان ${M('3 AC = 5 BC')}، فإن قيمة ${M('tan A')} تساوي:`,
+                options: [
+                    M(F('3', '4')),
+                    M(F('4', '3')),
+                    M(F('3', '5')),
+                    M(F('4', '5'))
+                ],
+                correctOption: 1,
+                explanation: `
+                    <p class="mb-2">1) من المعطى ${M('3 AC = 5 BC')} نوجد النسبة بين الضلعين:</p>
+                    ${M(`${F('BC', 'AC')} = ${F('3', '5')}`, true)}
+                    <p class="mb-2">2) نفرض أن ${M('BC = 3k')} (المقابل للزاوية ${Mc('A')}) و ${M('AC = 5k')} (الوتر).</p>
+                    <p class="mb-2">3) بتطبيق نظرية فيثاغورس لإيجاد الضلع المجاور ${M('AB')}:</p>
+                    ${M(`AB = ${S(`${Sup('AC', '2')} - ${Sup('BC', '2')}`)} = ${S(`25${Sup('k', '2')} - 9${Sup('k', '2')}`)} = ${S(`16${Sup('k', '2')}`)} = 4k`, true)}
+                    <p>4) إذن ظل الزاوية ${M('A')} يساوي المقابل على المجاور:</p>
+                    ${M(`tan A = ${F('BC', 'AB')} = ${F('3k', '4k')} = ${F('3', '4')}`, true)}
+                `
+            },
+            {
+                id: 2,
+                unit: 'unit4',
+                unitName: 'الوحدة الرابعة: حساب المثلثات',
+                type: 'mcq',
+                prompt: `إذا كانت ${M('sin x = cos 60°')} حيث ${M('x')} قياس زاوية حادة، فإن قياس زاوية ${M('x')} يساوي:`,
+                options: [
+                    M('30°'),
+                    M('45°'),
+                    M('60°'),
+                    M('90°')
+                ],
+                correctOption: 0,
+                explanation: `
+                    <p class="mb-2">1) نعلم أن جيب تمام الزاوية ${M('60°')} هو:</p>
+                    ${M(`cos 60° = ${F('1', '2')}`, true)}
+                    <p class="mb-2">2) بالتعويض في المعادلة المعطاة:</p>
+                    ${M(`sin x = ${F('1', '2')}`, true)}
+                    <p>3) وبما أن ${M('x')} زاوية حادة وجيبها يساوي ${M(F('1', '2'))}، فإن:</p>
+                    ${M('x = 30°', true)}
+                    <p class="text-xs text-amber-300 mt-1">(ملاحظة: لأي زاويتين متتامتين ${Mc('A + B = 90°')} يكون ${Mc('sin A = cos B')}).</p>
+                `
+            },
+            {
+                id: 3,
+                unit: 'unit4',
+                unitName: 'الوحدة الرابعة: حساب المثلثات',
+                type: 'mcq',
+                prompt: `قيمة المقدار: ${M(`${Sup('sin', '2')} 60° + ${Sup('cos', '2')} 60° + tan 45°`)} تساوي:`,
+                options: [
+                    M('1'),
+                    M(F('3', '2')),
+                    M('2'),
+                    M(F('5', '2'))
+                ],
+                correctOption: 2,
+                explanation: `
+                    <p class="mb-2">1) نعوض بالقيم المثلثية للزوايا الخاصة:</p>
+                    ${M(`sin 60° = ${F(S('3'), '2')} , &nbsp; cos 60° = ${F('1', '2')} , &nbsp; tan 45° = 1`, true)}
+                    <p class="mb-2">2) نحسب قيمة المقدار:</p>
+                    ${M(`${Sup(`(${F(S('3'), '2')})`, '2')} + ${Sup(`(${F('1', '2')})`, '2')} + 1 = ${F('3', '4')} + ${F('1', '4')} + 1 = 1 + 1 = 2`, true)}
+                `
+            },
+            {
+                id: 4,
+                unit: 'unit4',
+                unitName: 'الوحدة الرابعة: حساب المثلثات',
+                type: 'mcq',
+                prompt: `إذا كان ${M(`tan (x + 15°) = ${S('3')}`)} حيث ${M('(x + 15°)')} قياس زاوية حادة، فإن ${M('sin x')} تساوي:`,
+                options: [
+                    M(F('1', '2')),
+                    M(F(S('3'), '2')),
+                    M(F('1', S('2'))),
+                    M('1')
+                ],
+                correctOption: 0,
+                explanation: `
+                    <p class="mb-2">1) نعلم أن الزاوية الحادة التي ظلها ${M(S('3'))} هي ${M('60°')}:</p>
+                    ${M('x + 15° = 60°', true)}
+                    <p class="mb-2">2) نطرح ${M('15°')} من الطرفين لإيجاد قيمة ${M('x')}:</p>
+                    ${M('x = 60° - 15° = 45°', true)}
+                    <p>3) المطلوب هو ${M('sin x')}، وبالتعويض عن ${M('x = 45°')}:</p>
+                    ${M(`sin 45° = ${F('1', S('2'))}`, true)}
+                `
+            },
+            {
+                id: 5,
+                unit: 'unit4',
+                unitName: 'الوحدة الرابعة: حساب المثلثات',
+                type: 'short',
+                placeholder: 'مثال: 60 أو 60°',
+                prompt: `أكمل: إذا كان ${M(`2 cos x = ${S('3')}`)} حيث ${M('x')} قياس زاوية حادة، فإن ${M('x = ')} ............`,
+                acceptedAnswers: ['30', '30°', 'x=30', 'x=30°'],
+                canonicalDisplay: M('30°'),
+                explanation: `
+                    <p class="mb-2">1) بقسمة طرفي المعادلة على ${M('2')}:</p>
+                    ${M(`cos x = ${F(S('3'), '2')}`, true)}
+                    <p>2) الزاوية الحادة التي جيب تمامها يساوي ${M(F(S('3'), '2'))} هي ${M('30°')}، إذن:</p>
+                    ${M('x = 30°', true)}
+                `
+            },
+            {
+                id: 6,
+                unit: 'unit4',
+                unitName: 'الوحدة الرابعة: حساب المثلثات',
+                type: 'short',
+                placeholder: 'أدخل القيمة العددية...',
+                prompt: `أوجد قيمة ${M('x')} إذا كان: ${M(`x sin 30° ${Sup('cos', '2')} 45° = ${Sup('sin', '2')} 60°`)}، فإن ${M('x = ')} ............`,
+                acceptedAnswers: ['3', 'x=3', '3.0'],
+                canonicalDisplay: M('3'),
+                explanation: `
+                    <p class="mb-2">1) نعوض بالنسب المثلثية للزوايا الخاصة:</p>
+                    ${M(`x &times; ${F('1', '2')} &times; ${Sup(`(${F('1', S('2'))})`, '2')} = ${Sup(`(${F(S('3'), '2')})`, '2')}`, true)}
+                    <p class="mb-2">2) نبسط الطرفين:</p>
+                    ${M(`x &times; ${F('1', '2')} &times; ${F('1', '2')} = ${F('3', '4')}`, true)}
+                    ${M(`${F('1', '4')} x = ${F('3', '4')}`, true)}
+                    <p>3) بضرب الطرفين في ${M('4')}:</p>
+                    ${M('x = 3', true)}
+                `
+            },
+
+            // ================= الوحدة الخامسة (الجزء الأول): البعد والمنتصف (6 أسئلة) =================
+            {
+                id: 7,
+                unit: 'unit5_part1',
+                unitName: 'الوحدة الخامسة (1): البعد والمنتصف',
+                type: 'mcq',
+                prompt: `البعد بين النقطتين ${M('A(3, -4)')} ونقطة الأصل ${M('O(0, 0)')} يساوي ............ وحدة طول.`,
+                options: [
+                    M('1'),
+                    M('5'),
+                    M('7'),
+                    M('25')
+                ],
+                correctOption: 1,
+                explanation: `
+                    <p class="mb-2">1) بعد أي نقطة ${M('(x, y)')} عن نقطة الأصل ${M('(0, 0)')} يعطى بالقانون:</p>
+                    ${M(`OA = ${S(`${Sup('x', '2')} + ${Sup('y', '2')}`)}`, true)}
+                    <p>2) بالتعويض عن ${M('x = 3')} و ${M('y = -4')}:</p>
+                    ${M(`OA = ${S(`${Sup('(3)', '2')} + ${Sup('(-4)', '2')}`)} = ${S('9 + 16')} = ${S('25')} = 5`, true)}
+                `
+            },
+            {
+                id: 8,
+                unit: 'unit5_part1',
+                unitName: 'الوحدة الخامسة (1): البعد والمنتصف',
+                type: 'mcq',
+                prompt: `إذا كانت النقطة ${M('C(3, 1)')} هي منتصف القطعة المستقيمة ${M('AB')} حيث ${M('A(1, y)')} و ${M('B(x, 3)')}، فإن ${M('x + y')} تساوي:`,
+                options: [
+                    M('4'),
+                    M('5'),
+                    M('6'),
+                    M('8')
+                ],
+                correctOption: 0,
+                explanation: `
+                    <p class="mb-2">1) بتطبيق قانون إحداثيي منتصف قطعة مستقيمة:</p>
+                    ${M(`(${F('1 + x', '2')} , ${F('y + 3', '2')}) = (3, 1)`, true)}
+                    <p class="mb-2">2) بمساواة المسقط الأول بالمسقط الأول:</p>
+                    ${M(`${F('1 + x', '2')} = 3 &nbsp;&rArr;&nbsp; 1 + x = 6 &nbsp;&rArr;&nbsp; x = 5`, true)}
+                    <p class="mb-2">3) بمساواة المسقط الثاني بالمسقط الثاني:</p>
+                    ${M(`${F('y + 3', '2')} = 1 &nbsp;&rArr;&nbsp; y + 3 = 2 &nbsp;&rArr;&nbsp; y = -1`, true)}
+                    <p>4) إذن مجموعهما:</p>
+                    ${M('x + y = 5 + (-1) = 4', true)}
+                `
+            },
+            {
+                id: 9,
+                unit: 'unit5_part1',
+                unitName: 'الوحدة الخامسة (1): البعد والمنتصف',
+                type: 'mcq',
+                prompt: `دائرة مركزها نقطة الأصل ${M('M(0, 0)')} وطول نصف قطرها ${M('2')} وحدة طول، فأي من النقط الآتية تنتمي للدائرة؟`,
+                options: [
+                    M('(1, 2)'),
+                    M('(-2, 1)'),
+                    M(`(${S('3')}, 1)`),
+                    M(`(${S('2')}, 1)`)
+                ],
+                correctOption: 2,
+                explanation: `
+                    <p class="mb-2">1) لكي تنتمي النقطة إلى الدائرة يجب أن يكون بعدها عن المركز ${M('M(0, 0)')} مساوياً لطول نصف القطر ${M('r = 2')}.</p>
+                    <p class="mb-2">2) نختبر النقطة ${M(`(${S('3')}, 1)`)}:</p>
+                    ${M(`r = ${S(`${Sup(`(${S('3')})`, '2')} + ${Sup('(1)', '2')}`)} = ${S('3 + 1')} = ${S('4')} = 2`, true)}
+                    <p>3) بما أن البعد يساوي ${M('2')}، إذن النقطة ${M(`(${S('3')}, 1)`)} تقع على الدائرة.</p>
+                `
+            },
+            {
+                id: 10,
+                unit: 'unit5_part1',
+                unitName: 'الوحدة الخامسة (1): البعد والمنتصف',
+                type: 'mcq',
+                prompt: `إذا كان البعد بين النقطتين ${M('(a, 0)')} و ${M('(0, 1)')} يساوي ${M(S('2'))} وحدة طول، فإن قيمة ${M('a')} تساوي:`,
+                options: [
+                    M('1'),
+                    M('-1'),
+                    M('&plusmn;1'),
+                    M('2')
+                ],
+                correctOption: 2,
+                explanation: `
+                    <p class="mb-2">1) نطبق قانون البعد بين نقطتين:</p>
+                    ${M(`${S(`${Sup('(a - 0)', '2')} + ${Sup('(0 - 1)', '2')}`)} = ${S('2')}`, true)}
+                    <p class="mb-2">2) بتربيع الطرفين للتخلص من الجذر التربيعي:</p>
+                    ${M(`${Sup('a', '2')} + 1 = 2`, true)}
+                    ${M(`${Sup('a', '2')} = 1`, true)}
+                    <p>3) بأخذ الجذر التربيعي للطرفين:</p>
+                    ${M('a = &plusmn;1', true)}
+                `
+            },
+            {
+                id: 11,
+                unit: 'unit5_part1',
+                unitName: 'الوحدة الخامسة (1): البعد والمنتصف',
+                type: 'short',
+                placeholder: 'مثال: (2, -1)',
+                prompt: `أكمل: إحداثيا نقطة منتصف القطعة المستقيمة الواصلة بين النقطتين ${M('A(5, -3)')} و ${M('B(-1, 5)')} هما ............`,
+                acceptedAnswers: ['(2,1)', '2,1', '(2, 1)'],
+                canonicalDisplay: M('(2, 1)'),
+                explanation: `
+                    <p class="mb-2">1) قانون إحداثيي المنتصف هو ${M(`(${F(`${Mc('x')}<sub>1</sub> + ${Mc('x')}<sub>2</sub>`, '2')} , ${F(`${Mc('y')}<sub>1</sub> + ${Mc('y')}<sub>2</sub>`, '2')})`)}:</p>
+                    ${M(`M = (${F('5 + (-1)', '2')} , ${F('-3 + 5', '2')})`, true)}
+                    ${M(`M = (${F('4', '2')} , ${F('2', '2')}) = (2, 1)`, true)}
+                `
+            },
+            {
+                id: 12,
+                unit: 'unit5_part1',
+                unitName: 'الوحدة الخامسة (1): البعد والمنتصف',
+                type: 'short',
+                placeholder: 'أدخل طول AB...',
+                prompt: `أوجد طول ${M('AB')} حيث ${M('A(2, -1)')} و ${M('B(5, 3)')}. الإجابة: ${M('AB = ')} ............ وحدة طول.`,
+                acceptedAnswers: ['5', '5.0', 'ab=5'],
+                canonicalDisplay: M('5'),
+                explanation: `
+                    <p class="mb-2">1) نستخدم قانون البعد بين نقطتين:</p>
+                    ${M(`AB = ${S(`${Sup('(5 - 2)', '2')} + ${Sup('(3 - (-1))', '2')}`)}`, true)}
+                    ${M(`AB = ${S(`${Sup('(3)', '2')} + ${Sup('(4)', '2')}`)} = ${S('9 + 16')} = ${S('25')} = 5`, true)}
+                `
+            },
+
+            // ================= الوحدة الخامسة (الجزء الثاني): الميل ومعادلة المستقيم (6 أسئلة) =================
+            {
+                id: 13,
+                unit: 'unit5_part2',
+                unitName: 'الوحدة الخامسة (2): الميل ومعادلة المستقيم',
+                type: 'mcq',
+                prompt: `ميل المستقيم العمودي على المستقيم المار بالنقطتين ${M('(2, 3)')} و ${M('(5, -1)')} يساوي:`,
+                options: [
+                    M(F('-4', '3')),
+                    M(F('4', '3')),
+                    M(F('3', '4')),
+                    M(F('-3', '4'))
+                ],
+                correctOption: 2,
+                explanation: `
+                    <p class="mb-2">1) أولاً نوجد ميل المستقيم المعلوم ${M(`${Mc('m')}<sub>1</sub>`)}:</p>
+                    ${M(`${Mc('m')}<sub>1</sub> = ${F('-1 - 3', '5 - 2')} = ${F('-4', '3')}`, true)}
+                    <p class="mb-2">2) بما أن المستقيمين متعامدان، فإن حاصل ضرب ميليهما يساوي ${M('-1')} (نقلب الكسر ونغير الإشارة):</p>
+                    ${M(`${Mc('m')}<sub>2</sub> = ${F('-1', `${Mc('m')}<sub>1</sub>`)} = ${F('3', '4')}`, true)}
+                `
+            },
+            {
+                id: 14,
+                unit: 'unit5_part2',
+                unitName: 'الوحدة الخامسة (2): الميل ومعادلة المستقيم',
+                type: 'mcq',
+                prompt: `المستقيم الذي معادلته ${M('2x - 3y - 6 = 0')} يقطع من الجزء السالب لمحور الصادات جزءاً طوله ............ وحدة طول.`,
+                options: [
+                    M('-2'),
+                    M('2'),
+                    M('3'),
+                    M('6')
+                ],
+                correctOption: 1,
+                explanation: `
+                    <p class="mb-2">1) نضع المعادلة على الصورة القياسية ${M('y = mx + c')}:</p>
+                    ${M('3y = 2x - 6', true)}
+                    <p class="mb-2">2) بقسمة جميع الحدود على ${M('3')}:</p>
+                    ${M(`y = ${F('2', '3')} x - 2`, true)}
+                    <p>3) الجزء المقطوع هو ${M('c = -2')}، وطول الجزء المقطوع دائماً كمية موجبة ${M('|c| = |-2| = 2')} وحدة طول.</p>
+                `
+            },
+            {
+                id: 15,
+                unit: 'unit5_part2',
+                unitName: 'الوحدة الخامسة (2): الميل ومعادلة المستقيم',
+                type: 'mcq',
+                prompt: `إذا كان المستقيمان اللذان ميلاهما ${M(F('-2', '3'))} و ${M(F('k', '6'))} متوازيين، فإن قيمة ${M('k')} تساوي:`,
+                options: [
+                    M('-4'),
+                    M('4'),
+                    M('-9'),
+                    M('9')
+                ],
+                correctOption: 0,
+                explanation: `
+                    <p class="mb-2">1) شرط توازي مستقيمين هو تساوي ميليهما (${M(`${Mc('m')}<sub>1</sub> = ${Mc('m')}<sub>2</sub>`)}):</p>
+                    ${M(`${F('k', '6')} = ${F('-2', '3')}`, true)}
+                    <p>2) باستخدام الضرب التبادلي:</p>
+                    ${M(`k = ${F('-2 &times; 6', '3')} = ${F('-12', '3')} = -4`, true)}
+                `
+            },
+            {
+                id: 16,
+                unit: 'unit5_part2',
+                unitName: 'الوحدة الخامسة (2): الميل ومعادلة المستقيم',
+                type: 'mcq',
+                prompt: `مساحة المثلث المحدد بالمستقيم ${M('3x + 4y = 12')} ومحوري الإحداثيات تساوي ............ وحدة مربعة.`,
+                options: [
+                    M('6'),
+                    M('7'),
+                    M('12'),
+                    M('24')
+                ],
+                correctOption: 0,
+                explanation: `
+                    <p class="mb-2">1) نوجد نقطتي تقاطع المستقيم مع محوري الإحداثيات:</p>
+                    <p class="mb-1">• بوضع ${M('y = 0')} لإيجاد الجزء المقطوع من محور السينات:</p>
+                    ${M('3x = 12 &nbsp;&rArr;&nbsp; x = 4', true)}
+                    <p class="mb-1">• بوضع ${M('x = 0')} لإيجاد الجزء المقطوع من محور الصادات:</p>
+                    ${M('4y = 12 &nbsp;&rArr;&nbsp; y = 3', true)}
+                    <p>2) مساحة المثلث القائم تساوي نصف حاصل ضرب ضلعي القائمة:</p>
+                    ${M(`Area = ${F('1', '2')} &times; 4 &times; 3 = 6`, true)}
+                `
+            },
+            {
+                id: 17,
+                unit: 'unit5_part2',
+                unitName: 'الوحدة الخامسة (2): الميل ومعادلة المستقيم',
+                type: 'short',
+                placeholder: 'مثال: y = 2x + 3',
+                prompt: `أكمل: معادلة المستقيم المار بالنقطة ${M('(1, 5)')} ويوازي المستقيم ${M('y = 2x - 3')} هي ............`,
+                acceptedAnswers: ['y=2x+3', 'y=3+2x', '2x+3', 'y-2x-3=0', '2x-y+3=0'],
+                canonicalDisplay: M('y = 2x + 3'),
+                explanation: `
+                    <p class="mb-2">1) بما أن المستقيم المطلوب يوازي المستقيم ${M('y = 2x - 3')}، فإن ميله يساوي:</p>
+                    ${M('m = 2', true)}
+                    <p class="mb-2">2) تصبح المعادلة على الصورة:</p>
+                    ${M('y = 2x + c', true)}
+                    <p class="mb-2">3) بالتعويض بالنقطة ${M('(1, 5)')} لإيجاد قيمة ${M('c')}:</p>
+                    ${M('5 = 2(1) + c &nbsp;&rArr;&nbsp; c = 5 - 2 = 3', true)}
+                    <p>4) إذن معادلة المستقيم هي:</p>
+                    ${M('y = 2x + 3', true)}
+                `
+            },
+            {
+                id: 18,
+                unit: 'unit5_part2',
+                unitName: 'الوحدة الخامسة (2): الميل ومعادلة المستقيم',
+                type: 'short',
+                placeholder: 'مثال: 1 أو -1',
+                prompt: `أكمل: ميل الخط المستقيم الذي يصنع مع الاتجاه الموجب لمحور السينات زاوية قياسها ${M('135°')} يساوي ............`,
+                acceptedAnswers: ['-1', 'm=-1'],
+                canonicalDisplay: M('-1'),
+                explanation: `
+                    <p class="mb-2">1) ميل الخط المستقيم يساوي ظل الزاوية الموجبة التي يصنعها مع الاتجاه الموجب لمحور السينات:</p>
+                    ${M('m = tan &theta; = tan 135°', true)}
+                    <p>2) وبما أن ${M('tan 135° = -tan 45°')}، فإن:</p>
+                    ${M('m = -1', true)}
+                `
+            }
+        ];
+
+        /* =========================================================================
+           حالة التطبيق (Application State)
+           ========================================================================= */
+        const state = {
+            answers: {},       // { questionId: userValue }
+            checked: {},       // { questionId: boolean }
+            results: {},       // { questionId: 'correct' | 'wrong' | 'empty' }
+            activeFilter: 'all',
+            timeRemaining: 45 * 60, // 45 دقيقة بالثواني
+            timerInterval: null,
+            examFinished: false
+        };
+
+        /* =========================================================================
+           توليد بطاقات الأسئلة في الصفحة
+           ========================================================================= */
+        const symbolKeys = ['√', '±', '-', '/', '(', ')', '°', '=', 'x', 'y', 'sin', 'cos', 'tan'];
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            const filteredQuestions = examQuestions.filter(q =>
+                state.activeFilter === 'all' ? true : q.unit === state.activeFilter
+            );
+
+            filteredQuestions.forEach((q, idx) => {
+                const card = document.createElement('article');
+                card.id = `question-card-${q.id}`;
+                card.className = 'glass-card rounded-3xl p-5 sm:p-7 relative overflow-hidden';
+
+                // رأس البطاقة (رقم السؤال + شارة الوحدة + نوع السؤال)
+                const typeBadge = q.type === 'mcq'
+                    ? `<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-400/30">اختيار من متعدد</span>`
+                    : `<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-400/30">إكمال / مقالي قصير</span>`;
+
+                let bodyHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-700/60">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black text-base flex items-center justify-center shadow">
+                                ${q.id}
+                            </span>
+                            <span class="text-xs sm:text-sm font-bold text-amber-300/90">${q.unitName}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            ${typeBadge}
+                        </div>
+                    </div>
+
+                    <!-- نص السؤال -->
+                    <div class="text-base sm:text-lg font-bold text-slate-100 leading-loose mb-5">
+                        ${q.prompt}
+                    </div>
+                `;
+
+                // محتوى الإجابة حسب نوع السؤال
+                if (q.type === 'mcq') {
+                    const letters = ['أ', 'ب', 'ج', 'د'];
+                    bodyHTML += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5" id="options-grid-${q.id}">`;
+                    q.options.forEach((optHTML, optIdx) => {
+                        const isSelected = state.answers[q.id] === optIdx;
+                        bodyHTML += `
+                            <label id="opt-label-${q.id}-${optIdx}" onclick="selectMCQ(${q.id}, ${optIdx})"
+                                class="option-label ${isSelected ? 'selected' : ''} rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-xl bg-slate-800/90 border border-amber-400/35 text-amber-300 font-black text-sm flex items-center justify-center shrink-0">
+                                        ${letters[optIdx]}
+                                    </span>
+                                    <div class="text-base sm:text-lg">${optHTML}</div>
+                                </div>
+                                <div class="w-5 h-5 rounded-full border-2 ${isSelected ? 'border-amber-400 bg-amber-400' : 'border-slate-500'} flex items-center justify-center shrink-0">
+                                    ${isSelected ? '<span class="w-2 h-2 rounded-full bg-slate-950"></span>' : ''}
+                                </div>
+                            </label>
+                        `;
+                    });
+                    bodyHTML += `</div>`;
+                } else {
+                    // سؤال إكمال مزود بحقل LTR ولوحة رموز رياضية مساعدة
+                    const currentVal = state.answers[q.id] !== undefined ? state.answers[q.id] : '';
+                    bodyHTML += `
+                        <div class="mb-5 bg-slate-950/50 border border-slate-700/70 rounded-2xl p-4">
+                            <label for="input-${q.id}" class="block text-xs font-bold text-amber-300 mb-2">
+                                اكتب إجابتك النهائية هنا (بالرموز والأرقام اللاتينية):
+                            </label>
+                            <div class="flex flex-col sm:flex-row gap-2.5">
+                                <input type="text" id="input-${q.id}" dir="ltr"
+                                    value="${escapeAttr(currentVal)}"
+                                    placeholder="${q.placeholder || 'أدخل الإجابة...'}"
+                                    oninput="handleShortInput(${q.id}, this.value)"
+                                    class="math-input flex-1 px-4 py-3 rounded-xl text-left" />
+                                <button type="button" onclick="clearShortInput(${q.id})"
+                                    class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600/60 transition-all shrink-0">
+                                    مسح الحقل
+                                </button>
+                            </div>
+
+                            <!-- لوحة الرموز الرياضية المساعدة -->
+                            <div class="mt-3 pt-3 border-t border-slate-800/80">
+                                <div class="text-[11px] text-slate-400 font-semibold mb-2 flex items-center gap-1.5">
+                                    <span>لوحة الرموز الرياضية المساعدة (اضغط لإدراج الرمز):</span>
+                                </div>
+                                <div dir="ltr" class="flex flex-wrap gap-1.5">
+                                    ${symbolKeys.map(sym => `
+                                        <button type="button" onclick="insertSymbol(${q.id}, '${sym}')"
+                                            class="sym-key px-3 py-1.5 rounded-lg text-sm sm:text-base min-w-[38px]">
+                                            ${sym}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // زر التحقق الفوري والمستقل
+                bodyHTML += `
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <button type="button" onclick="verifyQuestion(${q.id})"
+                            class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-l from-amber-500/25 to-amber-400/15 hover:from-amber-500/35 hover:to-amber-400/25 text-amber-300 border border-amber-400/45 flex items-center gap-2 transition-all shadow-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                                <path d="M9 12l2 2 4-4"></path>
+                                <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span>تحقق من الإجابة</span>
+                        </button>
+                        <span class="text-xs text-slate-400">درجة السؤال: <strong class="text-slate-200">1 درجة</strong></span>
+                    </div>
+
+                    <!-- صندوق النتيجة الفورية وخطوات الحل التفصيلية -->
+                    <div id="feedback-box-${q.id}" class="hidden mt-5 rounded-2xl p-4 sm:p-5 border animate-reveal"></div>
+                `;
+
+                card.innerHTML = bodyHTML;
+                container.appendChild(card);
+
+                // إذا كان السؤال قد تم التحقق منه مسبقاً، أعد عرض حالة التحقق بعد إعادة الرسم (مثل عند الفلترة)
+                if (state.checked[q.id]) {
+                    verifyQuestion(q.id, true);
+                }
+            });
+        }
+
+        function escapeAttr(str) {
+            return String(str).replace(/"/g, '&quot;');
+        }
+
+        /* =========================================================================
+           التفاعل مع الأسئلة (MCQ & Short Answer & Symbol Keyboard)
+           ========================================================================= */
+        function selectMCQ(qId, optIdx) {
+            state.answers[qId] = optIdx;
+            updateProgress();
+
+            // تحديث مظهر الخيارات فوراً
+            const q = examQuestions.find(item => item.id === qId);
+            q.options.forEach((_, idx) => {
+                const lbl = document.getElementById(`opt-label-${qId}-${idx}`);
+                if (!lbl) return;
+                lbl.classList.remove('selected', 'correct-opt', 'wrong-opt');
+                const radioCircle = lbl.querySelector('div:last-child');
+                if (idx === optIdx) {
+                    lbl.classList.add('selected');
+                    radioCircle.className = 'w-5 h-5 rounded-full border-2 border-amber-400 bg-amber-400 flex items-center justify-center shrink-0';
+                    radioCircle.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-950"></span>';
+                } else {
+                    radioCircle.className = 'w-5 h-5 rounded-full border-2 border-slate-500 flex items-center justify-center shrink-0';
+                    radioCircle.innerHTML = '';
+                }
+            });
+        }
+
+        function handleShortInput(qId, val) {
+            if (val.trim() === '') {
+                delete state.answers[qId];
+            } else {
+                state.answers[qId] = val;
+            }
+            updateProgress();
+        }
+
+        function clearShortInput(qId) {
+            const inputEl = document.getElementById(`input-${qId}`);
+            if (inputEl) {
+                inputEl.value = '';
+                inputEl.focus();
+            }
+            delete state.answers[qId];
+            updateProgress();
+        }
+
+        function insertSymbol(qId, symbol) {
+            const inputEl = document.getElementById(`input-${qId}`);
+            if (!inputEl) return;
+
+            const start = inputEl.selectionStart || inputEl.value.length;
+            const end = inputEl.selectionEnd || inputEl.value.length;
+            const currentVal = inputEl.value;
+
+            // إضافة مسافة ذكية للدوال المثلثية
+            const insertText = ['sin', 'cos', 'tan'].includes(symbol) ? `${symbol} ` : symbol;
+            const newVal = currentVal.substring(0, start) + insertText + currentVal.substring(end);
+
+            inputEl.value = newVal;
+            inputEl.focus();
+            const newCursorPos = start + insertText.length;
+            inputEl.setSelectionRange(newCursorPos, newCursorPos);
+
+            handleShortInput(qId, newVal);
+        }
+
+        /* =========================================================================
+           التحقق الذكي والمستقل لكل سؤال + خطوات الحل التفصيلية
+           ========================================================================= */
+        function normalizeMathAnswer(str) {
+            if (str === undefined || str === null) return '';
+            return String(str)
+                .toLowerCase()
+                .replace(/\s+/g, '')          // إزالة جميع المسافات
+                .replace(/[°˚]/g, '')         // تجاهل رمز الدرجة عند المقارنة المرنة
+                .replace(/−|–|—/g, '-')       // توحيد علامة السالب
+                .replace(/＋/g, '+')
+                .replace(/＝/g, '=')
+                .replace(/（/g, '(')
+                .replace(/）/g, ')')
+                .replace(/，/g, ',');
+        }
+
+        function evaluateQuestion(q) {
+            const userAns = state.answers[q.id];
+
+            if (q.type === 'mcq') {
+                if (userAns === undefined || userAns === null) {
+                    return 'empty';
+                }
+                return userAns === q.correctOption ? 'correct' : 'wrong';
+            } else {
+                if (!userAns || String(userAns).trim() === '') {
+                    return 'empty';
+                }
+                const normUser = normalizeMathAnswer(userAns);
+                const isMatch = q.acceptedAnswers.some(acc => normalizeMathAnswer(acc) === normUser);
+                return isMatch ? 'correct' : 'wrong';
+            }
+        }
+
+        function verifyQuestion(qId, silent = false) {
+            const q = examQuestions.find(item => item.id === qId);
+            if (!q) return;
+
+            const status = evaluateQuestion(q);
+            state.checked[qId] = true;
+            state.results[qId] = status;
+
+            const box = document.getElementById(`feedback-box-${qId}`);
+            if (!box) return;
+
+            // تلوين خيارات MCQ عند التحقق
+            if (q.type === 'mcq') {
+                q.options.forEach((_, idx) => {
+                    const lbl = document.getElementById(`opt-label-${qId}-${idx}`);
+                    if (!lbl) return;
+                    lbl.classList.remove('correct-opt', 'wrong-opt');
+                    if (idx === q.correctOption) {
+                        lbl.classList.add('correct-opt');
+                    } else if (state.answers[qId] === idx && idx !== q.correctOption) {
+                        lbl.classList.add('wrong-opt');
+                    }
+                });
+            }
+
+            let statusHeader = '';
+            let boxClasses = '';
+            const letters = ['أ', 'ب', 'ج', 'د'];
+            const correctDisplay = q.type === 'mcq'
+                ? `<span class="font-bold text-amber-300">(${letters[q.correctOption]})</span> ${q.options[q.correctOption]}`
+                : q.canonicalDisplay;
+
+            if (status === 'correct') {
+                boxClasses = 'bg-emerald-950/45 border-emerald-500/50 text-emerald-100';
+                statusHeader = `
+                    <div class="flex items-center gap-2.5 text-emerald-400 font-black text-base sm:text-lg mb-3">
+                        <span class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center">✓</span>
+                        <span>إجابة صحيحة ✓ — أحسنت! (1 / 1 درجة)</span>
+                    </div>
+                `;
+            } else if (status === 'wrong') {
+                boxClasses = 'bg-rose-950/45 border-rose-500/50 text-rose-100';
+                statusHeader = `
+                    <div class="flex items-center gap-2.5 text-rose-400 font-black text-base sm:text-lg mb-3">
+                        <span class="w-7 h-7 rounded-lg bg-rose-500/20 border border-rose-400/40 flex items-center justify-center">✗</span>
+                        <span>إجابة خاطئة ✗ — راجع خطوات الحل بالأسفل (0 / 1 درجة)</span>
+                    </div>
+                `;
+            } else {
+                boxClasses = 'bg-amber-950/45 border-amber-500/50 text-amber-100';
+                statusHeader = `
+                    <div class="flex items-center gap-2.5 text-amber-300 font-black text-base sm:text-lg mb-3">
+                        <span class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-400/40 flex items-center justify-center">!</span>
+                        <span>لم يتم إدخال إجابة ! — إليك طريقة الحل النموذجية:</span>
+                    </div>
+                `;
+            }
+
+            box.className = `mt-5 rounded-2xl p-4 sm:p-5 border animate-reveal ${boxClasses}`;
+            box.innerHTML = `
+                ${statusHeader}
+                <div class="mb-3 pb-3 border-b border-white/10 text-sm sm:text-base">
+                    <span class="font-bold text-amber-300">الإجابة النهائية الصحيحة: </span>
+                    ${correctDisplay}
+                </div>
+                <div class="text-sm sm:text-base leading-relaxed text-slate-200">
+                    <div class="font-bold text-amber-300/90 mb-1.5">خطوات الحل التفصيلية:</div>
+                    ${q.explanation}
+                </div>
+            `;
+            box.classList.remove('hidden');
+        }
+
+        function checkAllQuestions() {
+            examQuestions.forEach(q => {
+                // إذا كان السؤال ظاهراً في الفلتر الحالي أو في الذاكرة
+                verifyQuestion(q.id, true);
+            });
+        }
+
+        /* =========================================================================
+           شريط التقدم والفلترة والمؤقت التنازلي
+           ========================================================================= */
+        function updateProgress() {
+            const answeredCount = Object.keys(state.answers).length;
+            const total = examQuestions.length;
+            const pct = Math.round((answeredCount / total) * 100);
+
+            document.getElementById('progress-text').textContent = `${answeredCount} / ${total} (${pct}%)`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        // تهيئة أزرار الفلترة
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.className = 'filter-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-900/80 text-slate-300 border border-amber-500/25 hover:border-amber-400/60';
+                });
+                btn.className = 'filter-btn active-filter shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20';
+
+                state.activeFilter = btn.getAttribute('data-filter');
+                renderQuestions();
+            });
+        });
+
+        // المؤقت التنازلي 45 دقيقة
+        function startTimer() {
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            state.timerInterval = setInterval(() => {
+                if (state.timeRemaining <= 0) {
+                    clearInterval(state.timerInterval);
+                    state.timeRemaining = 0;
+                    updateTimerDisplay();
+                    finishExam(true);
+                    return;
+                }
+                state.timeRemaining--;
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(state.timeRemaining / 60);
+            const secs = state.timeRemaining % 60;
+            const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const timerEl = document.getElementById('timer-display');
+            const iconBox = document.getElementById('timer-icon-box');
+
+            timerEl.textContent = formatted;
+
+            // تنبيه لوني عند اقتراب انتهاء الوقت (أقل من 5 دقائق)
+            if (state.timeRemaining <= 300) {
+                timerEl.className = 'text-lg sm:text-xl font-black tracking-wider text-rose-400 font-mono animate-pulse';
+                iconBox.className = 'w-9 h-9 rounded-xl bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-rose-400';
+            } else {
+                timerEl.className = 'text-lg sm:text-xl font-black tracking-wider text-amber-300 font-mono';
+                iconBox.className = 'w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300';
+            }
+        }
+
+        /* =========================================================================
+           إنهاء الامتحان والتقييم النهائي التفصيلي
+           ========================================================================= */
+        function finishExam(autoTriggered = false) {
+            state.examFinished = true;
+            if (state.timerInterval) clearInterval(state.timerInterval);
+
+            // تصحيح جميع الأسئلة
+            let totalScore = 0;
+            const unitStats = {
+                unit4: { name: 'الوحدة الرابعة: حساب المثلثات', score: 0, total: 6 },
+                unit5_part1: { name: 'الوحدة الخامسة (1): البعد والمنتصف', score: 0, total: 6 },
+                unit5_part2: { name: 'الوحدة الخامسة (2): الميل ومعادلة المستقيم', score: 0, total: 6 }
+            };
+
+            examQuestions.forEach(q => {
+                const res = evaluateQuestion(q);
+                state.results[q.id] = res;
+                state.checked[q.id] = true;
+                if (res === 'correct') {
+                    totalScore++;
+                    unitStats[q.unit].score++;
+                }
+            });
+
+            // إظهار الحلول في البطاقات المعروضة حالياً
+            renderQuestions();
+
+            const percentage = Math.round((totalScore / examQuestions.length) * 100);
+            let gradeTitle = '';
+            let gradeColor = '';
+            if (percentage >= 90) {
+                gradeTitle = 'ممتاز — مستوى عبقري في الهندسة وحساب المثلثات 🏆';
+                gradeColor = 'text-emerald-400';
+            } else if (percentage >= 75) {
+                gradeTitle = 'جيد جداً — أداء رائع ومتميز 🌟';
+                gradeColor = 'text-amber-300';
+            } else if (percentage >= 60) {
+                gradeTitle = 'جيد — راجع خطوات الحل لتعزيز مستواك 👍';
+                gradeColor = 'text-sky-300';
+            } else {
+                gradeTitle = 'يحتاج إلى مراجعة — ادرس خطوات الحل التفصيلية وأعد المحاولة 📚';
+                gradeColor = 'text-rose-400';
+            }
+
+            const reportCard = document.getElementById('final-report-card');
+            reportCard.innerHTML = `
+                <div class="text-center pb-6 border-b border-slate-700/70">
+                    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 mb-3">
+                        تقرير النتيجة النهائية — أكاديمية الملط رياضيات
+                    </span>
+                    <div class="text-4xl sm:text-6xl font-black gold-gradient-text my-2" dir="ltr">
+                        ${totalScore} / ${examQuestions.length}
+                    </div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-white mb-2">
+                        النسبة المئوية: <span class="text-amber-300" dir="ltr">${percentage}%</span>
+                    </div>
+                    <p class="text-base sm:text-lg font-bold ${gradeColor}">${gradeTitle}</p>
+                </div>
+
+                <div class="mt-6">
+                    <h3 class="text-base sm:text-lg font-black text-amber-300 mb-4">تحليل الأداء حسب وحدات المنهج:</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        ${Object.values(unitStats).map(u => {
+                            const uPct = Math.round((u.score / u.total) * 100);
+                            return `
+                                <div class="bg-slate-950/65 border border-amber-500/25 rounded-2xl p-4">
+                                    <div class="text-xs sm:text-sm font-bold text-slate-200 mb-2">${u.name}</div>
+                                    <div class="flex items-center justify-between text-sm font-black mb-2">
+                                        <span class="text-amber-300" dir="ltr">${u.score} / ${u.total}</span>
+                                        <span class="text-slate-400" dir="ltr">${uPct}%</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="h-full bg-gradient-to-l from-amber-300 to-amber-500 rounded-full" style="width: ${uPct}%"></div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+            reportCard.classList.remove('hidden');
+
+            if (autoTriggered) {
+                document.getElementById('custom-modal').classList.remove('hidden');
+            } else {
+                reportCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+            const reportCard = document.getElementById('final-report-card');
+            if (reportCard && !reportCard.classList.contains('hidden')) {
+                reportCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function resetExam() {
+            state.answers = {};
+            state.checked = {};
+            state.results = {};
+            state.activeFilter = 'all';
+            state.timeRemaining = 45 * 60;
+            state.examFinished = false;
+
+            // إعادة ضبط أزرار الفلترة
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                if (b.getAttribute('data-filter') === 'all') {
+                    b.className = 'filter-btn active-filter shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20';
+                } else {
+                    b.className = 'filter-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-900/80 text-slate-300 border border-amber-500/25 hover:border-amber-400/60';
+                }
+            });
+
+            document.getElementById('final-report-card').classList.add('hidden');
+            updateProgress();
+            updateTimerDisplay();
+            renderQuestions();
+            startTimer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // بدء التشغيل عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuestions();
+            updateProgress();
+            updateTimerDisplay();
+            startTimer();
+        });
+    </script>
+</body>
+</html>
+```
+
+
+
+
+
+
 <!-- =========================================================================================
      بداية كود امتحان الجبر والهندسة الفراغية (معزول بالكامل لوضعه في بداية ملف index.html)
      يوضع مباشرة بعد وسم <body> في أول الصفحة
